@@ -296,7 +296,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
         <div><div class="eyebrow">Dónde sirven</div><h2>Un mapa para orar</h2></div>
         <p>Cada punto es un lugar donde alguien de nuestra familia misionera sirve hoy.</p>
       </div>
-      <div id="mapa" role="img" aria-label="Mapa con Ecuador, Chiloé, Iquique y Santiago"></div>
+      <div id="mapa" role="img" aria-label="Mapa con Ecuador, Chiloé, Iquique, Santiago y Puente Alto"></div>
     </div>
   </section>
 
@@ -309,8 +309,8 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
       <div class="mgrid">
         <article class="mcard"><div class="mono" aria-hidden="true">DA</div><div class="body"><span class="place">Ecuador</span><h3>David y Ana Luzuriaga</h3><p>Oremos por su ministerio en Ecuador.</p></div></article>
         <article class="mcard"><div class="mono" aria-hidden="true">RA</div><div class="body"><span class="place">Chiloé, Chile</span><h3>Rigo y Astrid</h3><p>Oremos por su ministerio en Chiloé.</p></div></article>
-        <article class="mcard"><div class="mono" aria-hidden="true">AV</div><div class="body"><span class="place">Familia misionera</span><h3>Familia Astorga Villa</h3><p>Oremos por su ministerio y su familia.</p></div></article>
-        <article class="mcard"><div class="mono" aria-hidden="true">AS</div><div class="body"><span class="place">Familia misionera</span><h3>Familia Astorga Sotelo</h3><p>Oremos por su ministerio y su familia.</p></div></article>
+        <article class="mcard"><div class="mono" aria-hidden="true">AV</div><div class="body"><span class="place">Palabra de Vida · Puente Alto</span><h3>Familia Astorga Villa</h3><p>Oremos por su ministerio en Palabra de Vida.</p></div></article>
+        <article class="mcard"><div class="mono" aria-hidden="true">AS</div><div class="body"><span class="place">Palabra de Vida · Puente Alto</span><h3>Familia Astorga Sotelo</h3><p>Oremos por su ministerio en Palabra de Vida.</p></div></article>
       </div>
     </div>
   </section>
@@ -361,7 +361,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
 (function(){
   var btn=document.getElementById('menuBtn'), links=document.getElementById('links');
   btn.addEventListener('click',function(){var o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
-  if(!window.L){document.getElementById('mapa').innerHTML='<p style="padding:24px;color:var(--mute)">Ecuador · Chiloé · Iquique · Santiago</p>';return;}
+  if(!window.L){document.getElementById('mapa').innerHTML='<p style="padding:24px;color:var(--mute)">Ecuador · Chiloé · Iquique · Santiago · Puente Alto</p>';return;}
   var oscuro=window.matchMedia('(prefers-color-scheme: dark)').matches;
   var mapa=L.map('mapa',{scrollWheelZoom:false,zoomControl:true}).setView([-24,-72],4);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
@@ -372,12 +372,13 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
     {n:'Ecuador · Luzuriaga', c:[-1.5,-78.5]},
     {n:'Chiloé · Rigo y Astrid', c:[-42.6,-73.9]},
     {n:'Iquique · Hogar Florece', c:[-20.21,-70.15]},
-    {n:'Santiago · Facultad Teológica', c:[-33.45,-70.66]}
+    {n:'Santiago · Facultad Teológica', c:[-33.45,-70.66], d:'left'},
+    {n:'Puente Alto · Familias Astorga', c:[-33.61,-70.575]}
   ];
   var b=[];
   lugares.forEach(function(p){
     var icon=L.divIcon({className:'',html:'<div class="dot"></div>',iconSize:[14,14],iconAnchor:[7,7]});
-    L.marker(p.c,{icon:icon,title:p.n}).addTo(mapa).bindTooltip(p.n,{permanent:true,direction:'right',offset:[12,0],className:'pinlabel'});
+    L.marker(p.c,{icon:icon,title:p.n}).addTo(mapa).bindTooltip(p.n,{permanent:true,direction:p.d||'right',offset:[p.d==='left'?-12:12,0],className:'pinlabel'});
     b.push(p.c);
   });
   mapa.fitBounds(b,{padding:[40,40]});
