@@ -101,6 +101,8 @@ section{padding-block:clamp(72px,11vw,140px);border-bottom:1px solid var(--line)
 .mband .wrap{display:grid;gap:18px;justify-items:start}
 .mband h2{font-size:clamp(30px,5vw,60px);max-width:18ch}
 .mband p{color:var(--mute);max-width:56ch}
+.calbox{position:relative;height:clamp(420px,60vw,600px);max-width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.calbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* horarios */
 .times{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
 .time{padding:32px 24px 32px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -235,6 +237,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
   <div class="wrap">
     <a class="brand" href="#inicio"><img class="mark" src="img/logo-marca.png" alt="" width="160" height="160">Por su Gracia</a>
     <nav class="links" id="links" aria-label="Principal">
+      <a href="nuevo.html">Nuevo aquí</a>
       <a href="#noticias">Noticias</a>
       <a href="#horarios">Horarios</a>
       <a href="#predicaciones">Predicaciones</a>
@@ -258,6 +261,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
       <div class="cta">
         <a class="btn primary" href="#horarios">Ven este domingo · 11:00</a>
         <a class="btn" href="https://www.youtube.com/@ibporsugracia/streams" target="_blank" rel="noopener">Ver en vivo</a>
+        <a class="btn" href="nuevo.html">¿Primera vez?</a>
       </div>
     </div>
   </div>
@@ -305,7 +309,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
     <div class="wrap">
       <div class="head">
         <div><div class="eyebrow">Nuestros cultos</div><h2>Te esperamos cada semana</h2></div>
-        <p>Huáscar 1065, Maipú. Si es tu primera vez, llega unos minutos antes y alguien te recibirá en la entrada.</p>
+        <p>Huáscar 1065, Maipú. Si es tu primera vez, mira <a href="nuevo.html" style="color:var(--light)">qué esperar en tu visita</a>.</p>
       </div>
       <div class="times">
         <div class="time"><span class="day">Domingo</span><span class="hr">11:00</span><span class="name">Culto de Adoración Familiar</span></div>
@@ -314,6 +318,19 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
       <figure class="season-pic"><img src="img/horario-verano.jpg" alt="Horario de verano: Culto de Adoración Familiar, nuevo horario 11:00 horas. ¡Te esperamos junto a toda tu familia!" width="1600" height="900" loading="lazy"></figure>
       <p class="season"><strong>Horario de verano:</strong> desde el domingo 6 de diciembre el Culto de Adoración Familiar comienza a las 11:00 y la Escuela Dominical se suspende temporalmente.</p>
       <div class="also">Los sábados <span class="chip">Reunión de Mujeres</span><span class="chip">Varones y Matrimonios</span></div>
+    </div>
+  </section>
+
+  <section id="calendario">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">Calendario</div><h2>Próximas actividades</h2></div>
+        <p>Cultos, reuniones y actividades de la iglesia. Puedes agregar este calendario al tuyo para recibir los avisos.</p>
+      </div>
+      <div class="calbox">
+        <iframe title="Calendario de actividades de la iglesia" src="https://calendar.google.com/calendar/embed?src=4d019e38d0ce7faa764ace63677f1dc757df7c468cc97c7264cc3d19c4763fdc%40group.calendar.google.com&amp;ctz=America%2FSantiago&amp;hl=es&amp;mode=AGENDA&amp;showTitle=0&amp;showPrint=0&amp;showCalendars=0&amp;showTz=0" loading="lazy"></iframe>
+      </div>
+      <div class="allvids"><a class="btn" href="https://calendar.google.com/calendar/u/0?cid=NGQwMTllMzhkMGNlN2ZhYTc2NGFjZTYzNjc3ZjFkYzc1N2RmN2M0NjhjYzk3YzcyNjRjYzNkMTljNDc2M2ZkY0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener">Agregar a mi Google Calendar</a></div>
     </div>
   </section>
 
