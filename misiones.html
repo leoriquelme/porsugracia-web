@@ -300,7 +300,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
         <div><div class="eyebrow">Dónde sirven</div><h2>Un mapa para orar</h2></div>
         <p>Cada punto es un lugar donde alguien de nuestra familia misionera sirve hoy.</p>
       </div>
-      <div id="mapa" role="img" aria-label="Mapa con Ecuador, Chiloé, Iquique, Santiago y Puente Alto"></div>
+      <div id="mapa" role="img" aria-label="Mapa con Ecuador, Chiloé, Iquique, Peñalolén y Puente Alto"></div>
     </div>
   </section>
 
@@ -327,7 +327,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
       </div>
       <div class="mgrid">
         <article class="mcard ministry"><div class="mono" aria-hidden="true">HF</div><div class="body"><span class="place">Iquique</span><h3>Hogar Florece</h3><a class="maplink2" href="https://www.google.com/local/place/fid/0x915211554cfe6c63:0xfd4c81652158dcdb/photosphere?iu=https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid%3DQHLOJTf0LwyDxXlKU4IQBw%26cb_client%3Dsearch.gws-prod.grass%26yaw%3D164.74954%26pitch%3D0%26thumbfov%3D100%26w%3D0%26h%3D0&amp;ik=CAISFlFITE9KVGYwTHd5RHhYbEtVNElRQnc%3D&amp;vp=DeK_JEM" target="_blank" rel="noopener">Ver ubicación</a></div></article>
-        <article class="mcard ministry"><div class="mono" aria-hidden="true">FT</div><div class="body"><span class="place">Santiago</span><h3>Facultad Teológica de Santiago</h3></div></article>
+        <article class="mcard ministry"><div class="mono" aria-hidden="true">FT</div><div class="body"><span class="place">Peñalolén, Santiago</span><h3>Facultad Teológica de Santiago</h3></div></article>
       </div>
     </div>
   </section>
@@ -366,7 +366,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
 (function(){
   var btn=document.getElementById('menuBtn'), links=document.getElementById('links');
   btn.addEventListener('click',function(){var o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
-  if(!window.L){document.getElementById('mapa').innerHTML='<p style="padding:24px;color:var(--mute)">Ecuador · Chiloé · Iquique · Santiago · Puente Alto</p>';return;}
+  if(!window.L){document.getElementById('mapa').innerHTML='<p style="padding:24px;color:var(--mute)">Ecuador · Chiloé · Iquique · Peñalolén · Puente Alto</p>';return;}
   var oscuro=window.matchMedia('(prefers-color-scheme: dark)').matches;
   var mapa=L.map('mapa',{scrollWheelZoom:false,zoomControl:true}).setView([-24,-72],4);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
@@ -377,7 +377,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
     {n:'Ecuador · Luzuriaga', c:[-1.5,-78.5]},
     {n:'Chiloé · Rigo y Astrid', c:[-42.6,-73.9]},
     {n:'Iquique · Hogar Florece', c:[-20.21,-70.15]},
-    {n:'Santiago · Facultad Teológica', c:[-33.45,-70.66], d:'left'},
+    {n:'Peñalolén · Facultad Teológica', c:[-33.485,-70.53], d:'left'},
     {n:'Puente Alto · Familias Astorga', c:[-33.61,-70.575]}
   ];
   var b=[];
