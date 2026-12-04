@@ -380,10 +380,11 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
     {n:'Peñalolén · Facultad Teológica', c:[-33.485,-70.53], d:'left'},
     {n:'Puente Alto · Familias Astorga', c:[-33.61,-70.575]}
   ];
+  var angosto=window.innerWidth<640;
   var b=[];
   lugares.forEach(function(p){
     var icon=L.divIcon({className:'',html:'<div class="dot"></div>',iconSize:[14,14],iconAnchor:[7,7]});
-    L.marker(p.c,{icon:icon,title:p.n}).addTo(mapa).bindTooltip(p.n,{permanent:true,direction:p.d||'right',offset:[p.d==='left'?-12:12,0],className:'pinlabel'});
+    L.marker(p.c,{icon:icon,title:p.n}).addTo(mapa).bindTooltip(angosto?p.n.split(' · ')[0]:p.n,{permanent:true,direction:p.d||'right',offset:[p.d==='left'?-12:12,0],className:'pinlabel'});
     b.push(p.c);
   });
   mapa.fitBounds(b,{padding:[40,40]});
