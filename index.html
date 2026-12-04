@@ -167,6 +167,17 @@ section{padding-block:clamp(72px,11vw,140px);border-bottom:1px solid var(--line)
 .doc a{color:var(--light)}
 
 /* pastor */
+.families{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.family{display:grid;gap:22px;align-content:start;min-width:0}
+.family img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:22px;border:1px solid var(--line);background:var(--panel)}
+.family .body{display:grid;gap:14px;min-width:0}
+.family h3{font-size:clamp(24px,2.6vw,32px)}
+.family p{color:var(--mute);max-width:56ch}
+.family .verse{font-family:var(--display);font-weight:300;font-size:18px;line-height:1.35;color:var(--fg);border-left:2px solid var(--light);padding-left:16px}
+.family .flinks{display:flex;flex-wrap:wrap;gap:10px}
+.family .flinks .chip{text-decoration:none}
+.family .flinks .chip:hover{border-color:var(--light)}
+@media (max-width:860px){.families{grid-template-columns:1fr;gap:56px}}
 .pastor{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
 .portrait{margin:0;display:grid;gap:12px;min-width:0}
 .portrait img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:22px;border:1px solid var(--line);background:var(--panel)}
@@ -220,7 +231,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
       <a href="#horarios">Horarios</a>
       <a href="#predicaciones">Predicaciones</a>
       <a href="#nosotros">Quiénes somos</a>
-      <a href="#pastor">Pastor</a>
+      <a href="#pastor">Pastores</a>
       <a href="#visitanos">Visítanos</a>
       <a href="#ofrendar">Ofrendar</a>
     </nav>
@@ -367,13 +378,33 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
   </section>
 
   <section id="pastor">
-    <div class="wrap pastor">
-      <figure class="portrait"><img src="img/familia-pastoral.jpg" alt="Familia pastoral de la Iglesia Bíblica Por su Gracia" width="1600" height="1200" loading="lazy"><figcaption>Familia pastoral</figcaption></figure>
-      <div class="body">
-        <div class="eyebrow">Nuestro pastor</div>
-        <h2>Gonzalo Ugalde</h2>
-        <p>Graduado del Instituto Bíblico Palabra de Vida en Argentina. Pastorea nuestra iglesia en Maipú desde el 16 de diciembre de 2012. Está casado con Sandra desde 1994 y es padre de David.</p>
-        <p class="verse">Enséñame a hacer tu voluntad, porque tú eres mi Dios; tu buen espíritu me guíe a tierra de rectitud.</p>
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">Nuestros pastores</div><h2>Dos familias pastorales</h2></div>
+        <p>Dos familias que sirven a nuestra iglesia con la Palabra y con su vida.</p>
+      </div>
+      <div class="families">
+        <article class="family">
+          <img src="img/familia-pastoral.jpg" alt="Familia del pastor Gonzalo Ugalde" width="1600" height="1200" loading="lazy">
+          <div class="body">
+            <div class="eyebrow">Pastor</div>
+            <h3>Gonzalo y Sandra Ugalde</h3>
+            <p>Graduado del Instituto Bíblico Palabra de Vida en Argentina. Pastorea nuestra iglesia en Maipú desde el 16 de diciembre de 2012. Está casado con Sandra desde 1994 y es padre de David.</p>
+            <p class="verse">Enséñame a hacer tu voluntad, porque tú eres mi Dios; tu buen espíritu me guíe a tierra de rectitud.</p>
+          </div>
+        </article>
+        <article class="family">
+          <img src="img/familia-fisher.jpg" alt="Familia del pastor Dave Fisher" width="1360" height="866" loading="lazy">
+          <div class="body">
+            <div class="eyebrow">Pastor</div>
+            <h3>Dave y Terri Fisher</h3>
+            <p>El pastor Dave y su esposa Terri son parte de nuestra familia pastoral. Puedes verlos en estos videos:</p>
+            <div class="flinks">
+              <a class="chip" href="https://www.facebook.com/share/p/1Fxiza4PzL/" target="_blank" rel="noopener">Video de Dave en Facebook</a>
+              <a class="chip" href="https://www.facebook.com/share/p/18xyWmfbtC/" target="_blank" rel="noopener">Video de Terri en Facebook</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
