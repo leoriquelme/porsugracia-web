@@ -236,6 +236,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
 .mstats span{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 #mapa{height:clamp(360px,50vw,520px);max-width:100%;border-radius:22px;border:1px solid var(--line);background:var(--panel);z-index:0}
 .leaflet-container{font-family:var(--body)}
+#mapa.oscuro .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
 .pinlabel{background:var(--bg);color:var(--fg);border:1px solid var(--light);border-radius:999px;padding:4px 10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;white-space:nowrap;box-shadow:0 4px 14px #0006}
 .dot{width:14px;height:14px;border-radius:50%;background:var(--light);box-shadow:0 0 0 6px var(--light-soft),0 0 0 14px var(--light-soft)}
 .mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -363,9 +364,10 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
   if(!window.L){document.getElementById('mapa').innerHTML='<p style="padding:24px;color:var(--mute)">Ecuador · Chiloé · Iquique · Santiago</p>';return;}
   var oscuro=window.matchMedia('(prefers-color-scheme: dark)').matches;
   var mapa=L.map('mapa',{scrollWheelZoom:false,zoomControl:true}).setView([-24,-72],4);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(oscuro?'dark_all':'light_all')+'/{z}/{x}/{y}{r}.png',{
-    maxZoom:12, attribution:'&copy; OpenStreetMap &copy; CARTO'
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:12, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
   }).addTo(mapa);
+  if(oscuro) document.getElementById('mapa').classList.add('oscuro');
   var lugares=[
     {n:'Ecuador · Luzuriaga', c:[-1.5,-78.5]},
     {n:'Chiloé · Rigo y Astrid', c:[-42.6,-73.9]},
