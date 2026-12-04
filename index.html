@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iglesia Bíblica Por su Gracia · Maipú</title>
+<meta name="description" content="Iglesia Bíblica Por su Gracia, en Huáscar 1065, Maipú. Reunión de adoración los domingos 11:45, escuela dominical 10:30 y culto de oración los jueves 19:30.">
+<meta property="og:title" content="Iglesia Bíblica Por su Gracia">
+<meta property="og:description" content="Iglesia Bíblica Por su Gracia, en Huáscar 1065, Maipú. Reunión de adoración los domingos 11:45, escuela dominical 10:30 y culto de oración los jueves 19:30.">
+<meta property="og:image" content="https://porsugracia.cl/img/logo.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="img/logo-marca.png">
+<link rel="apple-touch-icon" href="img/logo-marca.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bandas a todo el ancho, una idea por pantalla; luz cálida sobre tinta azul profunda (la gracia como luz) */
+:root{
+  --ink:#0b0f1a; --ink-2:#121828; --line:#263048;
+  --paper:#eef0f5; --mute:#97a0b5; --light:#cfc35a; --light-soft:#cfc35a22; --lime:#d8da68; --gold:#bfa94f;
+  --display:"Unbounded", "Avenir Next", system-ui, sans-serif;
+  --body:"Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --bg:var(--ink); --fg:var(--paper); --panel:var(--ink-2);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#f5f4f0; --fg:#10141f; --panel:#ffffff; --line:#d9dce4; --mute:#5c6477; --light:#8a7d1f; --light-soft:#8a7d1f18; --lime:#b9bd3c; --gold:#a8913a; color-scheme:light } }
+:root[data-theme="light"]{ --bg:#f5f4f0; --fg:#10141f; --panel:#ffffff; --line:#d9dce4; --mute:#5c6477; --light:#8a7d1f; --light-soft:#8a7d1f18; --lime:#b9bd3c; --gold:#a8913a; color-scheme:light }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--light);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(24px, env(safe-area-inset-left, 0px));padding-right:max(24px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--light)}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.2vw,48px);line-height:1.1}
+p{margin:0}
+
+/* aviso */
+.notice{background:linear-gradient(100deg,var(--lime),var(--gold));color:#10141f;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-align:center;padding-block:8px}
+
+/* nav */
+header.nav{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb, var(--bg) 72%, transparent);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--bg)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:15px;font-weight:500}
+.mark{width:34px;height:34px;display:block}
+.links{display:flex;gap:26px;font-size:14px}
+.links a{text-decoration:none;color:var(--mute);transition:color .2s}
+.links a:hover{color:var(--fg)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--fg);font-family:var(--mono);font-size:12px;padding:8px 12px;border-radius:999px;cursor:pointer}
+@media (max-width:860px){
+  .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(24px, env(safe-area-inset-left, 0px));padding-right:max(24px, env(safe-area-inset-right, 0px))}
+  .links.open{display:flex}
+  .links a{padding-block:14px;border-top:1px solid var(--line);font-size:16px}
+  .menu-btn{display:block}
+}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:min(82vh,760px);display:flex;align-items:flex-end;border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-block:120px 72px;width:100%}
+.hero h1{font-size:clamp(44px,9vw,128px);line-height:.95;font-weight:300;letter-spacing:-.03em}
+.hero h1 strong{font-weight:700;display:block;color:var(--light);background:linear-gradient(100deg,var(--lime),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub{margin-top:28px;max-width:52ch;color:var(--mute);font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:15px;padding:14px 22px;border-radius:999px;border:1px solid var(--line);transition:border-color .2s, background .2s}
+.btn:hover{border-color:var(--light)}
+.btn.primary{background:linear-gradient(100deg,var(--lime),var(--gold));color:#10141f;border-color:var(--light)}
+.btn.primary:hover{background:transparent;color:var(--fg)}
+
+section{padding-block:clamp(72px,11vw,140px);border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:end;margin-bottom:56px}
+.head p{color:var(--mute);max-width:52ch}
+@media (max-width:760px){.head{grid-template-columns:1fr}}
+
+/* evento destacado */
+.event{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.event .pics{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:end;min-width:0}
+.event .pics img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
+.event .pics img + img{aspect-ratio:3/4.4;object-position:50% 20%}
+.event .body{display:grid;gap:18px;min-width:0}
+.event .body p{color:var(--mute);max-width:54ch}
+.event .when{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;justify-self:start}
+.event .when i{width:8px;height:8px;border-radius:50%;background:var(--light);box-shadow:0 0 0 4px var(--light-soft)}
+.event .ask{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.event .ask li{display:flex;gap:12px;align-items:baseline;color:var(--fg)}
+.event .ask li::before{content:"";flex:none;width:14px;height:1px;background:var(--light);transform:translateY(-4px)}
+@media (max-width:860px){.event{grid-template-columns:1fr;gap:36px}}
+
+/* horarios */
+.times{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.time{padding:32px 24px 32px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
+.time + .time{padding-left:24px;border-left:1px solid var(--line)}
+.time .day{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.time .hr{font-family:var(--display);font-size:clamp(40px,6vw,72px);font-weight:300;font-variant-numeric:tabular-nums;line-height:1}
+.time .name{font-weight:600;font-size:18px}
+.also{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--mute);font-size:15px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--fg)}
+@media (max-width:760px){.times{grid-template-columns:1fr}.time,.time + .time{padding-left:0;border-left:0}}
+
+/* foto a pantalla completa */
+.photo{position:relative;height:clamp(320px,56vw,620px);border-bottom:1px solid var(--line);background:
+  radial-gradient(60% 80% at 70% 20%, #d8da6850, transparent 60%),
+  radial-gradient(50% 70% at 20% 90%, #3b4f8a66, transparent 60%),
+  linear-gradient(160deg,#1a2238,#0b0f1a);display:flex;align-items:flex-end}
+.photo blockquote{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(22px,3.4vw,40px);line-height:1.2;color:#eef0f5;max-width:24ch}
+.photo cite{display:block;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;font-style:normal;color:#d8da68}
+.photo .tag{position:absolute;top:20px;right:max(24px, env(safe-area-inset-right, 0px));font-family:var(--mono);font-size:11px;color:#eef0f5aa;border:1px dashed #eef0f566;padding:6px 10px;border-radius:6px}
+.photo .wrap{width:100%;padding-block:56px}
+
+/* predicaciones */
+.sermons{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.sermons .side{display:grid;gap:20px}
+.sermon{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:220px;padding:28px;border-radius:18px;text-decoration:none;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:border-color .25s, transform .25s}
+.sermon:hover{border-color:var(--light);transform:translateY(-2px)}
+.sermon.big{min-height:460px;background:linear-gradient(180deg,transparent 30%, color-mix(in srgb,var(--bg) 85%, transparent)),radial-gradient(70% 60% at 60% 30%, var(--light-soft), transparent),var(--panel)}
+.sermon .play{position:absolute;top:24px;left:28px;width:52px;height:52px;border-radius:50%;border:1px solid var(--light);display:grid;place-items:center}
+.sermon .play::after{content:"";border-left:14px solid var(--light);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.sermon .meta{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.08em}
+.sermon h3{font-size:clamp(20px,2.2vw,28px);line-height:1.15}
+.sermon p{color:var(--mute);font-size:15px;max-width:48ch}
+.live{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.live i{width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 4px #e5484d33}
+@media (max-width:860px){.sermons{grid-template-columns:1fr}.sermon.big{min-height:340px}}
+.fbhead{margin-top:48px;margin-bottom:16px}
+.fbvids{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.sermon.fb{min-height:200px}
+@media (max-width:760px){.fbvids{grid-template-columns:1fr}}
+
+/* propósito */
+.purpose{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.p{padding:32px 24px 36px 0;min-width:0}
+.p + .p{padding-left:24px;border-left:1px solid var(--line)}
+.p .verb{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);font-weight:500;color:var(--light)}
+.p p{margin-top:10px;color:var(--mute);font-size:15px}
+@media (max-width:860px){.purpose{grid-template-columns:1fr 1fr}.p:nth-child(3){padding-left:0;border-left:0}.p:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:480px){.purpose{grid-template-columns:1fr}.p,.p + .p{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+.values{margin-top:56px;display:flex;flex-wrap:wrap;gap:10px}
+.values .chip{font-family:var(--mono);font-size:12px;letter-spacing:.12em;padding:10px 16px}
+.doc{margin-top:28px;font-size:15px;color:var(--mute)}
+.doc a{color:var(--light)}
+
+/* pastor */
+.pastor{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.portrait{margin:0;display:grid;gap:12px;min-width:0}
+.portrait img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:22px;border:1px solid var(--line);background:var(--panel)}
+.portrait figcaption{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pastor .body{display:grid;gap:18px;min-width:0}
+.pastor .body p{color:var(--mute);max-width:58ch}
+.pastor .verse{font-family:var(--display);font-weight:300;font-size:20px;line-height:1.35;color:var(--fg);border-left:2px solid var(--light);padding-left:18px}
+@media (max-width:860px){.pastor{grid-template-columns:1fr}}
+
+/* visítanos */
+.visit{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.map{position:relative;min-height:340px;border-radius:22px;border:1px solid var(--line);overflow:hidden;background:var(--panel)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.map .pin span{background:var(--light);color:#10141f;font-family:var(--mono);font-size:12px;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.map .pin i{width:14px;height:14px;border-radius:50%;background:var(--light);box-shadow:0 0 0 8px var(--light-soft),0 0 0 18px var(--light-soft)}
+.contact{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:16px;padding-block:18px;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline;flex-wrap:wrap}
+.row .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.row .v{font-weight:500;user-select:all;word-break:break-word}
+a.row:hover .v{color:var(--light)}
+@media (max-width:860px){.visit{grid-template-columns:1fr}}
+
+/* ofrendar / oración */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tile{padding:40px;border-radius:22px;border:1px solid var(--line);display:flex;flex-direction:column;gap:14px;min-width:0}
+.tile h3{font-size:clamp(24px,2.6vw,34px)}
+.tile p{color:var(--mute);max-width:44ch}
+.tile .btn{align-self:flex-start;margin-top:8px}
+.tile.warm{background:radial-gradient(80% 90% at 100% 0%, var(--light-soft), transparent 60%),var(--panel)}
+@media (max-width:760px){.split{grid-template-columns:1fr}.tile{padding:28px}}
+
+footer{padding-block:56px 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer .logo{width:150px;height:auto;max-width:100%;display:block}
+footer .brandcol{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+footer .big{font-family:var(--display);font-size:clamp(28px,4vw,44px);font-weight:300;line-height:1.1;max-width:20ch}
+footer .social{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+<style>body{margin:0} img{max-width:100%} [hidden]{display:none!important} :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img class="mark" src="img/logo-marca.png" alt="" width="160" height="160">Por su Gracia</a>
+    <nav class="links" id="links" aria-label="Principal">
+      <a href="#horarios">Horarios</a>
+      <a href="#predicaciones">Predicaciones</a>
+      <a href="#nosotros">Quiénes somos</a>
+      <a href="#pastor">Pastor</a>
+      <a href="#visitanos">Visítanos</a>
+      <a href="#ofrendar">Ofrendar</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menú</button>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <canvas id="rays" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="eyebrow">Iglesia Bíblica · Maipú, Santiago</div>
+      <h1>Iglesia<strong>Por su Gracia</strong></h1>
+      <p class="sub">Somos una familia de fe, caminando juntos, creciendo en amor y sirviendo con alegría.</p>
+      <div class="cta">
+        <a class="btn primary" href="#horarios">Ven este domingo · 11:45</a>
+        <a class="btn" href="https://www.youtube.com/@ibporsugracia/streams" target="_blank" rel="noopener">Ver en vivo</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="evento-damaris" class="event-section" data-hasta="2026-12-06">
+    <div class="wrap event">
+      <div class="pics">
+        <img src="img/damaris-presentacion.jpg" alt="Damaris junto al pastor Gonzalo frente a la congregación" width="1000" height="1333" loading="lazy">
+        <img src="img/damaris-oracion.jpg" alt="El pastor Gonzalo ora por Damaris" width="1000" height="1333" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="eyebrow">Oremos juntos</div>
+        <h2>Damaris viaja a Ecuador a competir en tenis de mesa</h2>
+        <span class="when"><i></i>29 nov – 6 dic</span>
+        <p>Esta semana Damaris viaja a Ecuador para competir en tenis de mesa. Como iglesia la despedimos orando por ella, y te invitamos a seguir acompañándola en oración cada día:</p>
+        <ul class="ask">
+          <li>Que el Señor la cuide en el viaje de ida y de regreso.</li>
+          <li>Que tenga salud, fuerzas y calma en cada partido.</li>
+          <li>Que su testimonio honre a Dios dentro y fuera de la mesa.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="horarios">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">Nuestros cultos</div><h2>Te esperamos cada semana</h2></div>
+        <p>Huáscar 1065, Maipú. Si es tu primera vez, llega unos minutos antes y alguien te recibirá en la entrada.</p>
+      </div>
+      <div class="times">
+        <div class="time"><span class="day">Domingo</span><span class="hr">10:30</span><span class="name">Escuela Dominical</span></div>
+        <div class="time"><span class="day">Domingo</span><span class="hr">11:45</span><span class="name">Reunión de Adoración</span></div>
+        <div class="time"><span class="day">Jueves</span><span class="hr">19:30</span><span class="name">Culto de Oración</span></div>
+      </div>
+      <div class="also">Los sábados <span class="chip">Reunión de Mujeres</span><span class="chip">Varones y Matrimonios</span></div>
+    </div>
+  </section>
+
+  <div class="photo">
+    <span class="tag">FOTO DE LA CONGREGACIÓN</span>
+    <div class="wrap">
+      <blockquote>Enséñame a hacer tu voluntad, porque tú eres mi Dios.<cite>SALMOS 143:10</cite></blockquote>
+    </div>
+  </div>
+
+  <section id="predicaciones">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">Predicaciones</div><h2>La Palabra, expuesta con claridad</h2></div>
+        <p>Estudios y predicaciones de nuestro pastor y hermanos. Todas quedan disponibles en nuestro canal de YouTube.</p>
+      </div>
+      <div class="sermons">
+        <a class="sermon big" href="https://www.youtube.com/watch?v=hGpf5dGNezo" target="_blank" rel="noopener">
+          <span class="play" aria-hidden="true"></span>
+          <span class="meta">ESTUDIO · 10 AGO 2025 · PASTOR GONZALO UGALDE</span>
+          <h3>Última predicación</h3>
+          <p>Te invitamos a revisar la última predicación de nuestro pastor Gonzalo.</p>
+        </a>
+        <div class="side">
+          <a class="sermon" href="https://www.youtube.com/watch?v=4JKlHpRy6C8" target="_blank" rel="noopener">
+            <span class="play" aria-hidden="true"></span>
+            <span class="meta">PASTOR GONZALO UGALDE</span>
+            <h3>Eventos futuros</h3>
+          </a>
+          <a class="sermon" href="https://www.youtube.com/@ibporsugracia" target="_blank" rel="noopener">
+            <span class="live"><i></i>Serie de estudios</span>
+            <span class="meta">HNO. IGNACIO ASTORGA</span>
+            <h3>Dime por dónde andas y te diré cómo terminas</h3>
+          </a>
+        </div>
+      </div>
+      <div class="fbhead"><span class="eyebrow">También en Facebook</span></div>
+      <div class="fbvids">
+        <a class="sermon fb" href="https://www.facebook.com/share/p/18xyWmfbtC/" target="_blank" rel="noopener">
+          <span class="play" aria-hidden="true"></span>
+          <span class="meta">FACEBOOK · TERRI FISHER</span>
+          <h3>¿Qué sucede cuando el llamado de Dios se convierte en esperanza para otros?</h3>
+        </a>
+        <a class="sermon fb" href="https://www.facebook.com/share/p/1Fxiza4PzL/" target="_blank" rel="noopener">
+          <span class="play" aria-hidden="true"></span>
+          <span class="meta">FACEBOOK · DAVE FISHER</span>
+          <h3>¿Alguna vez te has preguntado si Dios puede cambiar por completo una vida?</h3>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">Quiénes somos</div><h2>Nuestro propósito</h2></div>
+        <p>Cuatro palabras resumen lo que hacemos como iglesia.</p>
+      </div>
+      <div class="purpose">
+        <div class="p"><div class="verb">Exaltar</div><p>a Jesucristo en todo lo que hacemos.</p></div>
+        <div class="p"><div class="verb">Evangelizar</div><p>llevando el evangelio a quienes nos rodean.</p></div>
+        <div class="p"><div class="verb">Equipar</div><p>al pueblo de Dios para la obra del ministerio.</p></div>
+        <div class="p"><div class="verb">Exponer</div><p>y defender la fe con enseñanza bíblica clara.</p></div>
+      </div>
+      <div class="eyebrow" style="margin-top:72px">Nuestros valores</div>
+      <div class="values">
+        <span class="chip">VERDAD</span><span class="chip">ADORACIÓN</span><span class="chip">PERSONAS</span><span class="chip">CARÁCTER PIADOSO</span><span class="chip">FAMILIA</span><span class="chip">AMISTAD</span><span class="chip">SERVICIO</span><span class="chip">RELEVANCIA</span><span class="chip">EXCELENCIA</span><span class="chip">MAYORDOMÍA</span>
+      </div>
+      <p class="doc">También puedes <a href="https://drive.google.com/file/d/1CwfLYcVFM8YyuwpM8BgsGlybZ12dpNkN/view?usp=sharing" target="_blank" rel="noopener">descargar nuestra declaración doctrinal</a>.</p>
+    </div>
+  </section>
+
+  <section id="pastor">
+    <div class="wrap pastor">
+      <figure class="portrait"><img src="img/familia-pastoral.jpg" alt="Familia pastoral de la Iglesia Bíblica Por su Gracia" width="1600" height="1200" loading="lazy"><figcaption>Familia pastoral</figcaption></figure>
+      <div class="body">
+        <div class="eyebrow">Nuestro pastor</div>
+        <h2>Gonzalo Ugalde</h2>
+        <p>Graduado del Instituto Bíblico Palabra de Vida en Argentina. Pastorea nuestra iglesia en Maipú desde el 16 de diciembre de 2012. Está casado con Sandra desde 1994 y es padre de David.</p>
+        <p class="verse">Enséñame a hacer tu voluntad, porque tú eres mi Dios; tu buen espíritu me guíe a tierra de rectitud.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="visitanos">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">Cómo llegar</div><h2>Huáscar 1065, Maipú</h2></div>
+        <p>Estamos en la comuna de Maipú, Región Metropolitana. Abre la ubicación en tu aplicación de mapas.</p>
+      </div>
+      <div class="visit">
+        <a class="map" href="https://www.google.com/maps?q=-33.518889,-70.764093" target="_blank" rel="noopener" aria-label="Abrir ubicación en Google Maps">
+          <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g stroke="currentColor" fill="none" opacity=".18" style="color:var(--mute)">
+              <path d="M0 80 L600 120"/><path d="M0 200 L600 230"/><path d="M0 300 L600 290"/>
+              <path d="M120 0 L90 340"/><path d="M300 0 L310 340"/><path d="M470 0 L500 340"/>
+              <path d="M0 20 L600 340" opacity=".6"/>
+            </g>
+          </svg>
+          <div class="pin"><span>Huáscar 1065</span><i></i></div>
+        </a>
+        <div class="contact">
+          <div class="row"><span class="k">Dirección</span><span class="v">Huáscar 1065, Maipú</span></div>
+          <div class="row"><span class="k">Teléfono</span><span class="v">+56 9 6353 6692</span></div>
+          <div class="row"><span class="k">Correo</span><span class="v">iblgd.maipu@gmail.com</span></div>
+          <a class="row" href="https://www.instagram.com/ib_porsugracia/" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@ib_porsugracia</span></a>
+          <a class="row" href="https://www.facebook.com/iporsugracia/" target="_blank" rel="noopener"><span class="k">Facebook</span><span class="v">iporsugracia</span></a>
+          <a class="row" href="https://www.youtube.com/@ibporsugracia" target="_blank" rel="noopener"><span class="k">YouTube</span><span class="v">@ibporsugracia</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ofrendar">
+    <div class="wrap split">
+      <div class="tile warm">
+        <div class="eyebrow">Ofrendar</div>
+        <h3>Sé parte de la obra</h3>
+        <p>Tu ofrenda sostiene el ministerio de la iglesia. Escríbenos y te enviamos los datos para ofrendar.</p>
+        <a class="btn primary" href="mailto:iblgd.maipu@gmail.com?subject=Ofrendar">Escríbenos</a>
+      </div>
+      <div class="tile">
+        <div class="eyebrow">Ora con nosotros</div>
+        <h3>¿Cómo podemos orar por ti?</h3>
+        <p>Escríbenos tu petición o tu consulta y alguien de la iglesia se pondrá en contacto contigo.</p>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeKwZzFEOZ04o7FOFxdIQ2HEWbKHVnELL1rBaoc5IQdnPdYeQ/viewform" target="_blank" rel="noopener">Enviar una petición</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brandcol"><img class="logo" src="img/logo.png" alt="Logo Iglesia Bíblica Por su Gracia" width="523" height="640"><div class="big">Caminando juntos, por su gracia.</div></div>
+    <div class="social">
+      <a class="chip" href="https://www.youtube.com/@ibporsugracia" target="_blank" rel="noopener">YouTube</a>
+      <a class="chip" href="https://www.instagram.com/ib_porsugracia/" target="_blank" rel="noopener">Instagram</a>
+      <a class="chip" href="https://www.facebook.com/iporsugracia/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <small>IGLESIA BÍBLICA POR SU GRACIA · HUÁSCAR 1065, MAIPÚ · CHILE</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Eventos con fecha de término: se ocultan solos el día después de "data-hasta" (hora de Chile)
+  try{
+    var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date());
+    document.querySelectorAll('[data-hasta]').forEach(function(el){ if(hoy>el.getAttribute('data-hasta')) el.hidden=true; });
+  }catch(e){}
+  var btn=document.getElementById('menuBtn'), links=document.getElementById('links');
+  btn.addEventListener('click',function(){var o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+
+  // Rayos de luz suaves en la portada
+  var c=document.getElementById('rays'), x=c.getContext('2d'), w,h,dpr, t=0;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dots=[]; for(var i=0;i<70;i++) dots.push({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3,s:Math.random()*.0004+.0001});
+  function color(){return getComputedStyle(document.documentElement).getPropertyValue('--light').trim()||'#cfc35a'}
+  function size(){dpr=Math.min(window.devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  function draw(){
+    var col=color(); x.clearRect(0,0,w,h);
+    var ox=w*.78, oy=-h*.15;
+    for(var i=0;i<9;i++){
+      var a=Math.PI*.52+i*.085+Math.sin(t*.0004+i)*.02, len=h*1.6;
+      x.save(); x.translate(ox,oy); x.rotate(a);
+      var g=x.createLinearGradient(0,0,len,0); g.addColorStop(0,col+'40'); g.addColorStop(1,col+'00');
+      x.fillStyle=g; x.beginPath(); x.moveTo(0,0); x.lineTo(len,-18-i*6); x.lineTo(len,18+i*6); x.closePath(); x.fill(); x.restore();
+    }
+    var rg=x.createRadialGradient(ox,oy+h*.1,0,ox,oy+h*.1,h*.7); rg.addColorStop(0,col+'55'); rg.addColorStop(1,col+'00');
+    x.fillStyle=rg; x.fillRect(0,0,w,h);
+    x.fillStyle=col;
+    dots.forEach(function(d){ if(!still){d.y-=d.s*16; if(d.y<0)d.y=1;} x.globalAlpha=.25+.35*Math.sin(t*.001+d.x*9); x.beginPath(); x.arc(d.x*w,d.y*h,d.r,0,6.3); x.fill(); });
+    x.globalAlpha=1;
+  }
+  function loop(ts){t=ts||0;draw(); if(!still) requestAnimationFrame(loop)}
+  size(); loop(0); window.addEventListener('resize',function(){size();draw()});
+})();
+</script>
+
+</body>
+</html>
