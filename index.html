@@ -161,14 +161,12 @@ section{padding-block:clamp(72px,11vw,140px);border-bottom:1px solid var(--line)
 /* visítanos */
 .visit{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
 .map{position:relative;min-height:340px;border-radius:22px;border:1px solid var(--line);overflow:hidden;background:var(--panel)}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
-.map .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px}
-.map .pin span{background:var(--light);color:#10141f;font-family:var(--mono);font-size:12px;padding:6px 10px;border-radius:999px;white-space:nowrap}
-.map .pin i{width:14px;height:14px;border-radius:50%;background:var(--light);box-shadow:0 0 0 8px var(--light-soft),0 0 0 18px var(--light-soft)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.map .maplink{position:absolute;left:16px;bottom:16px;box-shadow:0 6px 20px #0005}
 .contact{display:grid;gap:0;border-top:1px solid var(--line)}
-.row{display:flex;justify-content:space-between;gap:16px;padding-block:18px;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline;flex-wrap:wrap}
+.row{display:flex;flex-direction:column;gap:4px;padding-block:14px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg)}
 .row .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.row .v{font-weight:500;user-select:all;word-break:break-word}
+.row .v{font-weight:500;font-size:17px;color:var(--fg);word-break:break-word}
 a.row:hover .v{color:var(--light)}
 @media (max-width:860px){.visit{grid-template-columns:1fr}}
 
@@ -284,13 +282,13 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
         <div class="side">
           <a class="sermon" href="https://www.youtube.com/watch?v=4JKlHpRy6C8" target="_blank" rel="noopener">
             <span class="play" aria-hidden="true"></span>
-            <span class="meta">PASTOR GONZALO UGALDE</span>
-            <h3>Eventos futuros</h3>
+            <span class="meta">HNO. IGNACIO ASTORGA · JUN 2025</span>
+            <h3>Dime con quién andas y te diré cómo terminas</h3>
           </a>
-          <a class="sermon" href="https://www.youtube.com/@ibporsugracia" target="_blank" rel="noopener">
-            <span class="live"><i></i>Serie de estudios</span>
-            <span class="meta">HNO. IGNACIO ASTORGA</span>
-            <h3>Dime por dónde andas y te diré cómo terminas</h3>
+          <a class="sermon" href="https://www.youtube.com/@ibporsugracia/videos" target="_blank" rel="noopener">
+            <span class="live"><i></i>Canal de YouTube</span>
+            <span class="meta">IGLESIA BÍBLICA POR SU GRACIA</span>
+            <h3>Ver todas las predicaciones</h3>
           </a>
         </div>
       </div>
@@ -349,20 +347,14 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
         <p>Estamos en la comuna de Maipú, Región Metropolitana. Abre la ubicación en tu aplicación de mapas.</p>
       </div>
       <div class="visit">
-        <a class="map" href="https://www.google.com/maps?q=-33.518889,-70.764093" target="_blank" rel="noopener" aria-label="Abrir ubicación en Google Maps">
-          <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <g stroke="currentColor" fill="none" opacity=".18" style="color:var(--mute)">
-              <path d="M0 80 L600 120"/><path d="M0 200 L600 230"/><path d="M0 300 L600 290"/>
-              <path d="M120 0 L90 340"/><path d="M300 0 L310 340"/><path d="M470 0 L500 340"/>
-              <path d="M0 20 L600 340" opacity=".6"/>
-            </g>
-          </svg>
-          <div class="pin"><span>Huáscar 1065</span><i></i></div>
-        </a>
+        <div class="map">
+          <iframe title="Mapa: Huáscar 1065, Maipú" src="https://www.google.com/maps?q=-33.518889,-70.764093&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <a class="btn primary maplink" href="https://www.google.com/maps/dir/?api=1&amp;destination=-33.518889,-70.764093" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
         <div class="contact">
-          <div class="row"><span class="k">Dirección</span><span class="v">Huáscar 1065, Maipú</span></div>
-          <div class="row"><span class="k">Teléfono</span><span class="v">+56 9 6353 6692</span></div>
-          <div class="row"><span class="k">Correo</span><span class="v">iblgd.maipu@gmail.com</span></div>
+          <a class="row" href="https://www.google.com/maps/dir/?api=1&amp;destination=-33.518889,-70.764093" target="_blank" rel="noopener"><span class="k">Dirección</span><span class="v">Huáscar 1065, Maipú</span></a>
+          <a class="row" href="tel:+56963536692"><span class="k">Teléfono</span><span class="v">+56 9 6353 6692</span></a>
+          <a class="row" href="mailto:iblgd.maipu@gmail.com"><span class="k">Correo</span><span class="v">iblgd.maipu@gmail.com</span></a>
           <a class="row" href="https://www.instagram.com/ib_porsugracia/" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@ib_porsugracia</span></a>
           <a class="row" href="https://www.facebook.com/iporsugracia/" target="_blank" rel="noopener"><span class="k">Facebook</span><span class="v">iporsugracia</span></a>
           <a class="row" href="https://www.youtube.com/@ibporsugracia" target="_blank" rel="noopener"><span class="k">YouTube</span><span class="v">@ibporsugracia</span></a>
