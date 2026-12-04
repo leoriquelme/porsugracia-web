@@ -113,13 +113,12 @@ section{padding-block:clamp(72px,11vw,140px);border-bottom:1px solid var(--line)
 @media (max-width:760px){.times{grid-template-columns:1fr}.time,.time + .time{padding-left:0;border-left:0}}
 
 /* foto a pantalla completa */
-.photo{position:relative;height:clamp(320px,56vw,620px);border-bottom:1px solid var(--line);background:
-  radial-gradient(60% 80% at 70% 20%, #d8da6850, transparent 60%),
-  radial-gradient(50% 70% at 20% 90%, #3b4f8a66, transparent 60%),
-  linear-gradient(160deg,#1a2238,#0b0f1a);display:flex;align-items:flex-end}
+.photo{position:relative;height:clamp(380px,60vw,680px);border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0b0f1a00 35%,#0b0f1acc 100%),url("img/congregacion.jpg") center 70%/cover no-repeat,#1a2238;display:flex;align-items:flex-end}
 .photo blockquote{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(22px,3.4vw,40px);line-height:1.2;color:#eef0f5;max-width:24ch}
 .photo cite{display:block;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;font-style:normal;color:#d8da68}
 .photo .tag{position:absolute;top:20px;right:max(24px, env(safe-area-inset-right, 0px));font-family:var(--mono);font-size:11px;color:#eef0f5aa;border:1px dashed #eef0f566;padding:6px 10px;border-radius:6px}
+@media (max-width:700px){.photo{height:auto;display:block;background:var(--bg)}.photo::before{content:"";display:block;aspect-ratio:3/2;max-width:100%;background:url("img/congregacion.jpg") center/cover no-repeat}.photo .wrap{padding-block:28px 40px}.photo blockquote{color:var(--fg)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .photo .wrap{width:100%;padding-block:56px}
 
 /* predicaciones */
@@ -299,7 +298,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
   </section>
 
   <div class="photo">
-    <span class="tag">FOTO DE LA CONGREGACIÓN</span>
+    <span class="sr">Foto de la congregación reunida frente a la iglesia</span>
     <div class="wrap">
       <blockquote>Enséñame a hacer tu voluntad, porque tú eres mi Dios.<cite>SALMOS 143:10</cite></blockquote>
     </div>
