@@ -91,6 +91,12 @@ section{padding-block:clamp(72px,11vw,140px);border-bottom:1px solid var(--line)
 .event .ask li::before{content:"";flex:none;width:14px;height:1px;background:var(--light);transform:translateY(-4px)}
 @media (max-width:860px){.event{grid-template-columns:1fr;gap:36px}}
 
+.event .pics.one{grid-template-columns:1fr}
+.event .pics.one img{aspect-ratio:900/1024;object-position:50% 40%}
+.pastor-note{margin:0;display:grid;gap:14px;border-left:2px solid var(--light);padding-left:20px}
+.pastor-note p{color:var(--mute);max-width:56ch}
+.pastor-note strong{color:var(--fg);font-weight:600}
+.pastor-note cite{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--light)}
 /* horarios */
 .times{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
 .time{padding:32px 24px 32px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -252,6 +258,24 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
           <li>Que tenga salud, fuerzas y calma en cada partido.</li>
           <li>Que su testimonio honre a Dios dentro y fuera de la mesa.</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="noticias">
+    <div class="wrap event">
+      <div class="pics one">
+        <img src="img/capacitacion-esperanza-santiago.jpg" alt="Hermanos de la iglesia muestran el libro del curso Vida y Testimonio Cristiano durante la capacitación de Esperanza Santiago" width="900" height="1024" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="eyebrow">Vida de la iglesia</div>
+        <h2>Capacitación Esperanza Santiago</h2>
+        <span class="when"><i></i>Curso Vida y Testimonio Cristiano</span>
+        <blockquote class="pastor-note">
+          <p>Fue un tiempo muy lindo. Salimos animados a asumir nuestra responsabilidad como creyentes: en las manos de Dios, con la guía del Espíritu Santo y el uso de su Palabra, podemos ser instrumentos para compartir el Evangelio de Jesucristo con quienes nos rodean.</p>
+          <p><strong>Una iglesia madura evangeliza y discipula. Un creyente maduro comparte su fe.</strong></p>
+          <cite>Pastor Gonzalo Ugalde</cite>
+        </blockquote>
       </div>
     </div>
   </section>
