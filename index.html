@@ -416,6 +416,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
   // Últimas prédicas del canal: las actualiza una tarea automática en GitHub (predicaciones.json)
   (function(){
     var fuentes=['https://raw.githubusercontent.com/leoriquelme/porsugracia-web/main/predicaciones.json','predicaciones.json'];
+    function fechaDe(x){var m=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(x.titulo||'');if(m){var M=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];return (+m[1])+' '+M[+m[2]-1]+' '+m[3]}return fecha(x.fecha)}
     function fecha(iso){try{return new Date(iso).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric',timeZone:'America/Santiago'}).toUpperCase()}catch(e){return ''}}
     function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
     function pintar(data){
@@ -423,8 +424,8 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
       var a=v[0];
       document.getElementById('ytPlayer').src='https://www.youtube-nocookie.com/embed/'+a.id;
       document.getElementById('ytTitle').textContent=a.titulo;
-      document.getElementById('ytDate').textContent=fecha(a.fecha)+' · IGLESIA BÍBLICA POR SU GRACIA';
-      var html=v.slice(1,5).map(function(x){return '<a class="sermon thumb" href="https://www.youtube.com/watch?v='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+encodeURIComponent(x.id)+'/mqdefault.jpg" alt="" loading="lazy"><div><span class="meta">'+fecha(x.fecha)+'</span><h3>'+esc(x.titulo)+'</h3></div></a>'}).join('');
+      document.getElementById('ytDate').textContent=fechaDe(a)+' · IGLESIA BÍBLICA POR SU GRACIA';
+      var html=v.slice(1,5).map(function(x){return '<a class="sermon thumb" href="https://www.youtube.com/watch?v='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+encodeURIComponent(x.id)+'/mqdefault.jpg" alt="" loading="lazy"><div><span class="meta">'+fechaDe(x)+'</span><h3>'+esc(x.titulo)+'</h3></div></a>'}).join('');
       if(html) document.getElementById('ytList').innerHTML=html;
     }
     function intentar(i){ if(i>=fuentes.length) return;
