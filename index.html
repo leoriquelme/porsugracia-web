@@ -97,6 +97,10 @@ section{padding-block:clamp(72px,11vw,140px);border-bottom:1px solid var(--line)
 .pastor-note p{color:var(--mute);max-width:56ch}
 .pastor-note strong{color:var(--fg);font-weight:600}
 .pastor-note cite{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--light)}
+.mband{background:radial-gradient(60% 120% at 90% 50%, var(--light-soft), transparent 70%),var(--panel)}
+.mband .wrap{display:grid;gap:18px;justify-items:start}
+.mband h2{font-size:clamp(30px,5vw,60px);max-width:18ch}
+.mband p{color:var(--mute);max-width:56ch}
 /* horarios */
 .times{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
 .time{padding:32px 24px 32px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -233,6 +237,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
       <a href="#nosotros">Quiénes somos</a>
       <a href="#pastor">Pastores</a>
       <a href="#visitanos">Visítanos</a>
+      <a href="misiones.html">Misiones</a>
       <a href="#ofrendar">Ofrendar</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menú</button>
@@ -406,6 +411,15 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="misiones" class="mband">
+    <div class="wrap">
+      <div class="eyebrow">Misiones</div>
+      <h2>4 familias misioneras y 2 ministerios</h2>
+      <p>Desde Maipú sostenemos en oración y ofrenda a quienes llevan el Evangelio en Ecuador, Chiloé, Iquique y Santiago.</p>
+      <a class="btn primary" href="misiones.html">Conoce nuestras misiones</a>
     </div>
   </section>
 
