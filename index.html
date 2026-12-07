@@ -161,9 +161,12 @@ section{padding-block:clamp(72px,11vw,140px);border-bottom:1px solid var(--line)
 .agenda .w{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin-top:4px}
 .agenda .h{font-family:var(--display);font-weight:300;font-size:24px;font-variant-numeric:tabular-nums;color:var(--fg)}
 @media (max-width:560px){.agenda li{grid-template-columns:64px 1fr;gap:14px}.agenda .d b{font-size:32px}.agenda .h{grid-column:2;font-size:18px;margin-top:-10px}}
+.agenda .h small{font-size:.6em;color:var(--mute);margin-left:4px}
+.agenda .h.all{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--light)}
+.agenda li.same{border-top:0;margin-top:-1px;padding-top:4px}
+.agenda li.same .d{visibility:hidden}
+.agenda li.empty{display:block;color:var(--mute);padding-block:28px}
 .calbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.calbox{position:relative;height:clamp(420px,60vw,600px);max-width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
-.calbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* horarios */
 .times{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
 .time{padding:32px 24px 32px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -249,7 +252,10 @@ a.chip:hover{border-color:var(--light)}
 .min h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15}
 .min p{color:var(--mute);font-size:15px}
 .min .note{margin-top:auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-@media (max-width:860px){.mins{grid-template-columns:1fr}.min{min-height:0}}
+.min.wide{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:0;padding:0;min-height:0}
+.min.wide .art{margin:0;height:auto;min-height:300px;border-bottom:0;border-right:1px solid var(--line)}
+.min.wide .txt{display:flex;flex-direction:column;gap:12px;padding:32px;justify-content:center}
+@media (max-width:860px){.mins{grid-template-columns:1fr}.min{min-height:0}.min.wide{grid-template-columns:1fr}.min.wide .art{min-height:0;aspect-ratio:4/3;border-right:0;border-bottom:1px solid var(--line)}}
 /* pastor */
 .families{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .family{display:grid;gap:22px;align-content:start;min-width:0}
@@ -367,11 +373,8 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
         <div><div class="eyebrow">Calendario</div><h2>Próximas actividades</h2></div>
         <p>Cultos, reuniones y actividades de la iglesia. Puedes agregar este calendario al tuyo para recibir los avisos.</p>
       </div>
-      <ol class="agenda" id="agenda" hidden aria-label="Próximas actividades"></ol>
-      <div class="calbox" id="calbox">
-        <iframe title="Calendario de actividades de la iglesia" src="https://calendar.google.com/calendar/embed?src=4d019e38d0ce7faa764ace63677f1dc757df7c468cc97c7264cc3d19c4763fdc%40group.calendar.google.com&amp;ctz=America%2FSantiago&amp;hl=es&amp;mode=AGENDA&amp;showTitle=0&amp;showPrint=0&amp;showCalendars=0&amp;showTz=0" loading="lazy"></iframe>
-      </div>
-      <div class="calbtns"><a class="btn" href="https://calendar.google.com/calendar/embed?src=4d019e38d0ce7faa764ace63677f1dc757df7c468cc97c7264cc3d19c4763fdc%40group.calendar.google.com&amp;ctz=America%2FSantiago&amp;hl=es" target="_blank" rel="noopener">Ver calendario completo</a><a class="btn" href="https://calendar.google.com/calendar/u/0?cid=NGQwMTllMzhkMGNlN2ZhYTc2NGFjZTYzNjc3ZjFkYzc1N2RmN2M0NjhjYzk3YzcyNjRjYzNkMTljNDc2M2ZkY0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener">Agregar a mi Google Calendar</a></div>
+      <ol class="agenda" id="agenda" aria-label="Próximas actividades"><li class="empty">Cargando actividades…</li></ol>
+      <div class="calbtns"><a class="btn" href="https://calendar.google.com/calendar/embed?src=4d019e38d0ce7faa764ace63677f1dc757df7c468cc97c7264cc3d19c4763fdc%40group.calendar.google.com&amp;ctz=America%2FSantiago&amp;hl=es" target="_blank" rel="noopener">Ver calendario completo</a><a class="btn primary" href="https://calendar.google.com/calendar/u/0?cid=NGQwMTllMzhkMGNlN2ZhYTc2NGFjZTYzNjc3ZjFkYzc1N2RmN2M0NjhjYzk3YzcyNjRjYzNkMTljNDc2M2ZkY0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener">Añadir a mi Google Calendar</a></div>
     </div>
   </section>
 
@@ -482,6 +485,15 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
         <p>Además del culto, nos reunimos en grupos para crecer en la Palabra, orar y acompañarnos. Si quieres participar, escríbenos.</p>
       </div>
       <div class="mins">
+        <article class="min wide">
+          <div class="art"><img src="img/ministerio-jovenes.webp" alt="Grupo de jóvenes de la iglesia reunidos en el salón" width="1024" height="768" loading="lazy"></div>
+          <div class="txt">
+            <span class="when">Jóvenes</span>
+            <h3>Ministerio de Jóvenes</h3>
+            <p>Un espacio para que los jóvenes conozcan a Jesús, estudien la Biblia juntos y crezcan en amistad y servicio dentro de la iglesia.</p>
+            <a class="chip" href="https://wa.me/56963536692?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20del%20Ministerio%20de%20J%C3%B3venes." target="_blank" rel="noopener" style="align-self:flex-start">Pregunta por las reuniones</a>
+          </div>
+        </article>
         <article class="min">
           <div class="art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="20"/></svg></div>
           <h3>Reunión de Mujeres</h3>
@@ -633,15 +645,15 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
     function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
     function partes(iso){var m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(iso);var dt=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));return {dia:+m[3],mes:M[+m[2]-1],sem:D[dt.getUTCDay()],hora:m[4]?m[4]+':'+m[5]:''}}
     function pintar(data){
-      var v=(data&&data.eventos)||[]; if(!v.length) return;
+      var v=(data&&data.eventos)||[]; if(!v.length) return vacio();
       var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date());
-      v=v.filter(function(e){return (e.termino||e.inicio).slice(0,10)>=hoy}).slice(0,6); if(!v.length) return;
-      document.getElementById('agenda').innerHTML=v.map(function(e){var a=partes(e.inicio);
-        return '<li><div class="d"><b>'+a.dia+'</b><span>'+a.mes+'</span></div><div><div class="t">'+esc(e.titulo)+'</div><div class="w">'+a.sem+(e.lugar?' · '+esc(e.lugar):'')+'</div></div>'+(e.todo_el_dia?'<span class="h">Todo el día</span>':'<span class="h">'+a.hora+'</span>')+'</li>'}).join('');
-      document.getElementById('agenda').hidden=false;
-      document.getElementById('calbox').hidden=true;
+      v=v.filter(function(e){return (e.termino||e.inicio).slice(0,10)>=hoy}).slice(0,8); if(!v.length) return vacio();
+      var prev='';document.getElementById('agenda').innerHTML=v.map(function(e){var a=partes(e.inicio);var mismo=e.inicio.slice(0,10)===prev;prev=e.inicio.slice(0,10);
+        var b=partes(e.termino||e.inicio);var lugar=(e.lugar||'').split(',').slice(0,2).join(',').trim();
+        return '<li'+(mismo?' class="same"':'')+'><div class="d"><b>'+a.dia+'</b><span>'+a.mes+'</span></div><div><div class="t">'+esc(e.titulo)+'</div><div class="w">'+a.sem+(lugar?' · '+esc(lugar):'')+'</div></div>'+(e.todo_el_dia?'<span class="h all">Todo el día</span>':'<span class="h">'+a.hora+(b.hora&&b.hora!==a.hora?'<small>–'+b.hora+'</small>':'')+'</span>')+'</li>'}).join('');
     }
-    function intentar(i){ if(i>=fuentes.length) return;
+    function vacio(){document.getElementById('agenda').innerHTML='<li class="empty">No hay actividades programadas por ahora. Revisa el calendario completo.</li>'}
+    function intentar(i){ if(i>=fuentes.length) return vacio();
       fetch(fuentes[i],{cache:'no-store'}).then(function(r){if(!r.ok) throw 0; return r.json()}).then(function(d){if(!(d&&d.eventos&&d.eventos.length)) throw 0; pintar(d)}).catch(function(){intentar(i+1)}); }
     intentar(0);
   })();
