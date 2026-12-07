@@ -7,13 +7,53 @@
 <meta name="description" content="Iglesia Bíblica Por su Gracia, en Huáscar 1065, Maipú. Culto de Adoración Familiar los domingos 11:00 y culto de oración los jueves 19:30.">
 <meta property="og:title" content="Iglesia Bíblica Por su Gracia">
 <meta property="og:description" content="Iglesia Bíblica Por su Gracia, en Huáscar 1065, Maipú. Culto de Adoración Familiar los domingos 11:00 y culto de oración los jueves 19:30.">
-<meta property="og:image" content="https://porsugracia.cl/img/logo.png">
+<link rel="canonical" href="https://porsugracia.cl/">
+<meta property="og:url" content="https://porsugracia.cl/">
+<meta property="og:site_name" content="Iglesia Bíblica Por su Gracia">
+<meta property="og:locale" content="es_CL">
+<meta property="og:image" content="https://porsugracia.cl/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Congregación de la Iglesia Bíblica Por su Gracia en Maipú">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="preload" as="image" href="img/congregacion.webp" media="(min-width:701px)">
+<link rel="preload" as="image" href="img/congregacion-900.webp" media="(max-width:700px)">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Church",
+  "name": "Iglesia Bíblica Por su Gracia",
+  "url": "https://porsugracia.cl/",
+  "logo": "https://porsugracia.cl/img/logo.png",
+  "image": "https://porsugracia.cl/img/og-image.jpg",
+  "telephone": "+56963536692",
+  "email": "iblgd.maipu@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Huáscar 1065",
+    "addressLocality": "Maipú",
+    "addressRegion": "Región Metropolitana",
+    "addressCountry": "CL"
+  },
+  "geo": {"@type": "GeoCoordinates", "latitude": -33.518889, "longitude": -70.764093},
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Sunday", "opens": "11:00", "closes": "13:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Thursday", "opens": "19:30", "closes": "21:00"}
+  ],
+  "sameAs": [
+    "https://www.facebook.com/iporsugracia/",
+    "https://www.instagram.com/ib_porsugracia/",
+    "https://www.youtube.com/@ibporsugracia"
+  ]
+}
+</script>
 <link rel="icon" type="image/png" href="img/logo-marca.png">
 <link rel="apple-touch-icon" href="img/logo-marca.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..700&family=Inter+Tight:wght@400..600&family=JetBrains+Mono:wght@400..500&display=swap">
 <style>
 /* Layout: bandas a todo el ancho, una idea por pantalla; luz cálida sobre tinta azul profunda (la gracia como luz) */
 :root{
@@ -30,6 +70,7 @@
 :root[data-theme="light"]{ --bg:#f5f4f0; --fg:#10141f; --panel:#ffffff; --line:#d9dce4; --mute:#5c6477; --light:#8a7d1f; --light-soft:#8a7d1f18; --lime:#b9bd3c; --gold:#a8913a; color-scheme:light }
 
 *{box-sizing:border-box}
+html{scroll-padding-top:72px}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--light);outline-offset:3px;border-radius:4px}
@@ -60,8 +101,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 }
 
 /* hero */
-.hero{position:relative;overflow:hidden;min-height:min(82vh,760px);display:flex;align-items:flex-end;border-bottom:1px solid var(--line)}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;overflow:hidden;min-height:min(86vh,780px);display:flex;align-items:flex-end;border-bottom:1px solid var(--line);background:#0b0f1a url("img/congregacion.webp") center 62%/cover no-repeat;color:#eef0f5;--light:#d8da68;--mute:#c9cedb;--line:#ffffff33}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0f1acc 0%,#0b0f1a66 32%,#0b0f1a99 62%,#0b0f1af2 100%),linear-gradient(90deg,#0b0f1acc 0%,#0b0f1a33 70%)}
+@media (max-width:700px){.hero{background-image:url("img/congregacion-900.webp");background-position:center 40%}}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.8}
+.hero .btn{color:#eef0f5}
+.hero .btn.primary{color:#10141f}
+.hero .btn.primary:hover{color:#eef0f5}
+.btn.live-now{background:#e5484d;border-color:#e5484d;color:#fff}
+.btn.live-now:hover{background:#c93a3f;border-color:#c93a3f}
+.btn.live-now i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulso 1.4s ease-in-out infinite}
+@keyframes pulso{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.live.on i{animation:pulso 1.4s ease-in-out infinite}
 .hero .wrap{position:relative;padding-block:120px 72px;width:100%}
 .hero h1{font-size:clamp(44px,9vw,128px);line-height:.95;font-weight:300;letter-spacing:-.03em}
 .hero h1 strong{font-weight:700;display:block;color:var(--light);background:linear-gradient(100deg,var(--lime),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -101,6 +152,16 @@ section{padding-block:clamp(72px,11vw,140px);border-bottom:1px solid var(--line)
 .mband .wrap{display:grid;gap:18px;justify-items:start}
 .mband h2{font-size:clamp(30px,5vw,60px);max-width:18ch}
 .mband p{color:var(--mute);max-width:56ch}
+.agenda{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.agenda li{display:grid;grid-template-columns:88px 1fr auto;gap:20px;align-items:center;padding-block:18px;border-bottom:1px solid var(--line)}
+.agenda .d{display:grid;justify-items:start;line-height:1}
+.agenda .d b{font-family:var(--display);font-weight:300;font-size:40px;font-variant-numeric:tabular-nums}
+.agenda .d span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--light);margin-top:6px}
+.agenda .t{font-weight:600;font-size:18px;line-height:1.3}
+.agenda .w{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin-top:4px}
+.agenda .h{font-family:var(--display);font-weight:300;font-size:24px;font-variant-numeric:tabular-nums;color:var(--fg)}
+@media (max-width:560px){.agenda li{grid-template-columns:64px 1fr;gap:14px}.agenda .d b{font-size:32px}.agenda .h{grid-column:2;font-size:18px;margin-top:-10px}}
+.calbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .calbox{position:relative;height:clamp(420px,60vw,600px);max-width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
 .calbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* horarios */
@@ -115,15 +176,21 @@ section{padding-block:clamp(72px,11vw,140px);border-bottom:1px solid var(--line)
 .season-pic{margin:40px 0 0}
 .season-pic img{display:block;width:100%;max-width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
 .season strong{color:var(--fg);font-weight:600}
-.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--fg)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--fg);text-decoration:none}
+a.chip:hover{border-color:var(--light)}
 @media (max-width:760px){.times{grid-template-columns:1fr}.time,.time + .time{padding-left:0;border-left:0}}
 
+/* banda del versículo */
+.verseband{border-bottom:1px solid var(--line);background:radial-gradient(60% 140% at 85% 0%, var(--light-soft), transparent 70%),var(--panel)}
+.verseband .wrap{padding-block:clamp(64px,9vw,120px)}
+.verseband blockquote{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(26px,4.2vw,52px);line-height:1.15;max-width:22ch}
+.verseband cite{display:block;margin-top:18px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;font-style:normal;color:var(--light)}
 /* foto a pantalla completa */
-.photo{position:relative;height:clamp(380px,60vw,680px);border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0b0f1a00 35%,#0b0f1acc 100%),url("img/congregacion.jpg") center 70%/cover no-repeat,#1a2238;display:flex;align-items:flex-end}
+.photo{position:relative;height:clamp(380px,60vw,680px);border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0b0f1a00 35%,#0b0f1acc 100%),url("img/congregacion.webp") center 70%/cover no-repeat,#1a2238;display:flex;align-items:flex-end}
 .photo blockquote{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(22px,3.4vw,40px);line-height:1.2;color:#eef0f5;max-width:24ch}
 .photo cite{display:block;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;font-style:normal;color:#d8da68}
 .photo .tag{position:absolute;top:20px;right:max(24px, env(safe-area-inset-right, 0px));font-family:var(--mono);font-size:11px;color:#eef0f5aa;border:1px dashed #eef0f566;padding:6px 10px;border-radius:6px}
-@media (max-width:700px){.photo{height:auto;display:block;background:var(--bg)}.photo::before{content:"";display:block;aspect-ratio:3/2;max-width:100%;background:url("img/congregacion.jpg") center/cover no-repeat}.photo .wrap{padding-block:28px 40px}.photo blockquote{color:var(--fg)}}
+@media (max-width:700px){.photo{height:auto;display:block;background:var(--bg)}.photo::before{content:"";display:block;aspect-ratio:3/2;max-width:100%;background:url("img/congregacion.webp") center/cover no-repeat}.photo .wrap{padding-block:28px 40px}.photo blockquote{color:var(--fg)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .photo .wrap{width:100%;padding-block:56px}
 
@@ -172,6 +239,17 @@ section{padding-block:clamp(72px,11vw,140px);border-bottom:1px solid var(--line)
 .doc{margin-top:28px;font-size:15px;color:var(--mute)}
 .doc a{color:var(--light)}
 
+/* ministerios */
+.mins{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.min{position:relative;display:flex;flex-direction:column;gap:12px;min-height:280px;padding:28px;border-radius:22px;border:1px solid var(--line);background:var(--panel);overflow:hidden;min-width:0}
+.min .art{position:relative;height:120px;margin:-28px -28px 8px;border-bottom:1px solid var(--line);background:radial-gradient(90% 120% at 100% 0%, var(--light-soft), transparent 70%),linear-gradient(135deg, color-mix(in srgb,var(--lime) 14%, transparent), transparent 60%);overflow:hidden}
+.min .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.min .art svg{position:absolute;right:20px;bottom:-14px;width:120px;height:120px;color:var(--light);opacity:.55}
+.min .when{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--light)}
+.min h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15}
+.min p{color:var(--mute);font-size:15px}
+.min .note{margin-top:auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:860px){.mins{grid-template-columns:1fr}.min{min-height:0}}
 /* pastor */
 .families{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .family{display:grid;gap:22px;align-content:start;min-width:0}
@@ -238,11 +316,11 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
     <a class="brand" href="#inicio"><img class="mark" src="img/logo-marca.png" alt="" width="160" height="160">Por su Gracia</a>
     <nav class="links" id="links" aria-label="Principal">
       <a href="nuevo.html">Nuevo aquí</a>
-      <a href="#noticias">Noticias</a>
       <a href="#horarios">Horarios</a>
       <a href="#predicaciones">Predicaciones</a>
       <a href="#nosotros">Quiénes somos</a>
       <a href="#pastor">Pastores</a>
+      <a href="#ministerios">Ministerios</a>
       <a href="#visitanos">Visítanos</a>
       <a href="misiones.html">Misiones</a>
       <a href="#ofrendar">Ofrendar</a>
@@ -253,6 +331,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
 
 <main id="inicio">
   <div class="hero">
+    <span class="sr">Foto de la congregación reunida frente al templo</span>
     <canvas id="rays" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="eyebrow">Iglesia Bíblica · Maipú, Santiago</div>
@@ -260,50 +339,13 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
       <p class="sub">Somos una familia de fe, caminando juntos, creciendo en amor y sirviendo con alegría.</p>
       <div class="cta">
         <a class="btn primary" href="#horarios">Ven este domingo · 11:00</a>
-        <a class="btn" href="https://www.youtube.com/@ibporsugracia/streams" target="_blank" rel="noopener">Ver en vivo</a>
+        <a class="btn" id="liveBtn" href="https://www.youtube.com/@ibporsugracia/streams" target="_blank" rel="noopener">Ver en vivo</a>
         <a class="btn" href="nuevo.html">¿Primera vez?</a>
       </div>
     </div>
   </div>
 
-  <section id="evento-damaris" class="event-section" data-hasta="2026-12-06">
-    <div class="wrap event">
-      <div class="pics">
-        <img src="img/damaris-presentacion.jpg" alt="Damaris junto al pastor Gonzalo frente a la congregación" width="1000" height="1333" loading="lazy">
-        <img src="img/damaris-oracion.jpg" alt="El pastor Gonzalo ora por Damaris" width="1000" height="1333" loading="lazy">
-      </div>
-      <div class="body">
-        <div class="eyebrow">Oremos juntos</div>
-        <h2>Damaris viaja a Ecuador a competir en tenis de mesa</h2>
-        <span class="when"><i></i>29 nov – 6 dic</span>
-        <p>Esta semana Damaris viaja a Ecuador para competir en tenis de mesa. Como iglesia la despedimos orando por ella, y te invitamos a seguir acompañándola en oración cada día:</p>
-        <ul class="ask">
-          <li>Que el Señor la cuide en el viaje de ida y de regreso.</li>
-          <li>Que tenga salud, fuerzas y calma en cada partido.</li>
-          <li>Que su testimonio honre a Dios dentro y fuera de la mesa.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
-  <section id="noticias">
-    <div class="wrap event">
-      <div class="pics one">
-        <img src="img/capacitacion-esperanza-santiago.jpg" alt="Hermanos de la iglesia muestran el libro del curso Vida y Testimonio Cristiano durante la capacitación de Esperanza Santiago" width="900" height="1024" loading="lazy">
-      </div>
-      <div class="body">
-        <div class="eyebrow">Vida de la iglesia</div>
-        <h2>Capacitación Esperanza Santiago</h2>
-        <span class="when"><i></i>Curso Vida y Testimonio Cristiano</span>
-        <blockquote class="pastor-note">
-          <p>Fue un tiempo muy lindo. Salimos animados a asumir nuestra responsabilidad como creyentes: en las manos de Dios, con la guía del Espíritu Santo y el uso de su Palabra, podemos ser instrumentos para compartir el Evangelio de Jesucristo con quienes nos rodean.</p>
-          <p><strong>Una iglesia madura evangeliza y discipula. Un creyente maduro comparte su fe.</strong></p>
-          <cite>Pastor Gonzalo Ugalde</cite>
-        </blockquote>
-        <a class="btn" href="https://billygraham.org/es/events/esperanza-santiago" target="_blank" rel="noopener" style="justify-self:start">Conoce Esperanza Santiago</a>
-      </div>
-    </div>
-  </section>
 
   <section id="horarios">
     <div class="wrap">
@@ -315,9 +357,9 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
         <div class="time"><span class="day">Domingo</span><span class="hr">11:00</span><span class="name">Culto de Adoración Familiar</span></div>
         <div class="time"><span class="day">Jueves</span><span class="hr">19:30</span><span class="name">Culto de Oración</span></div>
       </div>
-      <figure class="season-pic"><img src="img/horario-verano.jpg" alt="Horario de verano: Culto de Adoración Familiar, nuevo horario 11:00 horas. ¡Te esperamos junto a toda tu familia!" width="1600" height="900" loading="lazy"></figure>
+      <figure class="season-pic"><img src="img/horario-verano.webp" alt="Horario de verano: Culto de Adoración Familiar, nuevo horario 11:00 horas. ¡Te esperamos junto a toda tu familia!" width="1200" height="675" loading="lazy"></figure>
       <p class="season"><strong>Horario de verano:</strong> desde el domingo 6 de diciembre el Culto de Adoración Familiar comienza a las 11:00 y la Escuela Dominical se suspende temporalmente.</p>
-      <div class="also">Los sábados <span class="chip">Reunión de Mujeres</span><span class="chip">Varones y Matrimonios</span></div>
+      <div class="also">Los sábados <a class="chip" href="#ministerios">Reunión de Mujeres</a><a class="chip" href="#ministerios">Varones y Matrimonios</a></div>
     </div>
   </section>
 
@@ -327,15 +369,15 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
         <div><div class="eyebrow">Calendario</div><h2>Próximas actividades</h2></div>
         <p>Cultos, reuniones y actividades de la iglesia. Puedes agregar este calendario al tuyo para recibir los avisos.</p>
       </div>
-      <div class="calbox">
+      <ol class="agenda" id="agenda" hidden aria-label="Próximas actividades"></ol>
+      <div class="calbox" id="calbox">
         <iframe title="Calendario de actividades de la iglesia" src="https://calendar.google.com/calendar/embed?src=4d019e38d0ce7faa764ace63677f1dc757df7c468cc97c7264cc3d19c4763fdc%40group.calendar.google.com&amp;ctz=America%2FSantiago&amp;hl=es&amp;mode=AGENDA&amp;showTitle=0&amp;showPrint=0&amp;showCalendars=0&amp;showTz=0" loading="lazy"></iframe>
       </div>
-      <div class="allvids"><a class="btn" href="https://calendar.google.com/calendar/u/0?cid=NGQwMTllMzhkMGNlN2ZhYTc2NGFjZTYzNjc3ZjFkYzc1N2RmN2M0NjhjYzk3YzcyNjRjYzNkMTljNDc2M2ZkY0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener">Agregar a mi Google Calendar</a></div>
+      <div class="calbtns"><a class="btn" href="https://calendar.google.com/calendar/embed?src=4d019e38d0ce7faa764ace63677f1dc757df7c468cc97c7264cc3d19c4763fdc%40group.calendar.google.com&amp;ctz=America%2FSantiago&amp;hl=es" target="_blank" rel="noopener">Ver calendario completo</a><a class="btn" href="https://calendar.google.com/calendar/u/0?cid=NGQwMTllMzhkMGNlN2ZhYTc2NGFjZTYzNjc3ZjFkYzc1N2RmN2M0NjhjYzk3YzcyNjRjYzNkMTljNDc2M2ZkY0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener">Agregar a mi Google Calendar</a></div>
     </div>
   </section>
 
-  <div class="photo">
-    <span class="sr">Foto de la congregación reunida frente a la iglesia</span>
+  <div class="verseband">
     <div class="wrap">
       <blockquote>Enséñame a hacer tu voluntad, porque tú eres mi Dios.<cite>SALMOS 143:10</cite></blockquote>
     </div>
@@ -411,7 +453,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
       </div>
       <div class="families">
         <article class="family">
-          <img src="img/familia-pastoral.jpg" alt="Familia del pastor Gonzalo Ugalde" width="1600" height="1200" loading="lazy">
+          <img src="img/familia-pastoral.webp" alt="Familia del pastor Gonzalo Ugalde" width="1200" height="900" loading="lazy">
           <div class="body">
             <div class="eyebrow">Pastor</div>
             <h3>Gonzalo y Sandra Ugalde</h3>
@@ -420,7 +462,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
           </div>
         </article>
         <article class="family">
-          <img src="img/familia-fisher.jpg" alt="Familia del pastor Dave Fisher" width="1360" height="866" loading="lazy">
+          <img src="img/familia-fisher.webp" alt="Familia del pastor Dave Fisher" width="1200" height="764" loading="lazy">
           <div class="body">
             <div class="eyebrow">Pastor</div>
             <h3>Dave y Terri Fisher</h3>
@@ -430,6 +472,45 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
               <a class="chip" href="https://www.facebook.com/share/p/18xyWmfbtC/" target="_blank" rel="noopener">Video de Terri en Facebook</a>
             </div>
           </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ministerios">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">Ministerios</div><h2>Un lugar para cada uno</h2></div>
+        <p>Además del culto, nos reunimos en grupos para crecer en la Palabra, orar y acompañarnos. Si quieres participar, escríbenos.</p>
+      </div>
+      <div class="mins">
+        <article class="min">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="20"/></svg></div>
+          <span class="when">Sábados</span>
+          <h3>Reunión de Mujeres</h3>
+          <p>Un tiempo para que las mujeres de la iglesia estudien la Biblia, oren juntas y se animen unas a otras.</p>
+          <a class="chip" href="https://wa.me/56963536692?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20la%20Reuni%C3%B3n%20de%20Mujeres." target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto">Pregunta por el horario</a>
+        </article>
+        <article class="min">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="44" cy="60" r="38"/><circle cx="76" cy="60" r="38"/></svg></div>
+          <span class="when">Sábados</span>
+          <h3>Varones y Matrimonios</h3>
+          <p>Encuentros para que los varones y los matrimonios crezcan en la fe y fortalezcan sus familias con la Palabra.</p>
+          <a class="chip" href="https://wa.me/56963536692?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20la%20reuni%C3%B3n%20de%20Varones%20y%20Matrimonios." target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto">Pregunta por el horario</a>
+        </article>
+        <article class="min">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="60" cy="40" r="14"/><path d="M30 104c0-17 13-30 30-30s30 13 30 30"/><circle cx="96" cy="22" r="6"/><circle cx="22" cy="30" r="4"/></svg></div>
+          <span class="when">Domingos · durante la predicación</span>
+          <h3>Iglesia Junior</h3>
+          <p>Mientras los adultos escuchan la predicación, los niños tienen su propio espacio para aprender de Dios de forma cercana y a su medida.</p>
+          <a class="chip" href="nuevo.html" style="align-self:flex-start;margin-top:auto">Qué esperar en tu visita</a>
+        </article>
+        <article class="min">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M60 30v66M60 30C48 22 28 20 12 24v66c16-4 36-2 48 6M60 30c12-8 32-10 48-6v66c-16-4-36-2-48 6"/></svg></div>
+          <span class="when">Domingos</span>
+          <h3>Escuela Dominical</h3>
+          <p>Clases bíblicas para todas las edades antes del culto de adoración.</p>
+          <span class="note">Suspendida durante el verano</span>
         </article>
       </div>
     </div>
@@ -488,7 +569,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
 <a class="wa" href="https://wa.me/56963536692?text=Hola%2C%20les%20escribo%20desde%20la%20p%C3%A1gina%20web%20de%20la%20iglesia." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.39 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg><span>Escríbenos</span></a>
 <footer>
   <div class="wrap">
-    <div class="brandcol"><img class="logo" src="img/logo.png" alt="Logo Iglesia Bíblica Por su Gracia" width="523" height="640"><div class="big">Caminando juntos, por su gracia.</div></div>
+    <div class="brandcol"><img class="logo" src="img/logo-300.webp" alt="Logo Iglesia Bíblica Por su Gracia" width="300" height="367" loading="lazy"><div class="big">Caminando juntos, por su gracia.</div></div>
     <div class="social">
       <a class="chip" href="https://www.youtube.com/@ibporsugracia" target="_blank" rel="noopener">YouTube</a>
       <a class="chip" href="https://www.instagram.com/ib_porsugracia/" target="_blank" rel="noopener">Instagram</a>
@@ -512,6 +593,12 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
     function fecha(iso){try{return new Date(iso).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric',timeZone:'America/Santiago'}).toUpperCase()}catch(e){return ''}}
     function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
     function pintar(data){
+      if(window.__enVivo){
+        var v=(data&&data.videos)||[];
+        var html=v.slice(0,4).map(function(x){return '<a class="sermon thumb" href="https://www.youtube.com/watch?v='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+encodeURIComponent(x.id)+'/mqdefault.jpg" alt="" loading="lazy"><div><span class="meta">'+fechaDe(x)+'</span><h3>'+esc(x.titulo)+'</h3></div></a>'}).join('');
+        if(html) document.getElementById('ytList').innerHTML=html;
+        return;
+      }
       var v=(data&&data.videos)||[]; if(!v.length) return;
       var a=v[0];
       document.getElementById('ytPlayer').src='https://www.youtube-nocookie.com/embed/'+a.id;
@@ -522,6 +609,45 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
     }
     function intentar(i){ if(i>=fuentes.length) return;
       fetch(fuentes[i],{cache:'no-store'}).then(function(r){if(!r.ok) throw 0; return r.json()}).then(pintar).catch(function(){intentar(i+1)}); }
+    intentar(0);
+  })();
+  // Domingo durante el culto (hora de Chile): botón "En vivo ahora" y transmisión en el reproductor
+  (function(){
+    try{
+      var f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Santiago',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+      var g={}; f.forEach(function(p){g[p.type]=p.value});
+      var min=(+g.hour%24)*60+(+g.minute);
+      if(g.weekday==='Sun' && min>=10*60+50 && min<13*60+15){
+        var b=document.getElementById('liveBtn');
+        b.classList.add('live-now'); b.innerHTML='<i aria-hidden="true"></i>En vivo ahora';
+        b.href='https://www.youtube.com/channel/UCxZuNTsIbVgTFPmpbS5nN9g/live';
+        window.__enVivo=true;
+        document.getElementById('ytPlayer').src='https://www.youtube-nocookie.com/embed/live_stream?channel=UCxZuNTsIbVgTFPmpbS5nN9g';
+        document.getElementById('ytLabel').textContent='En vivo ahora';
+        document.querySelector('.latest-meta .live').classList.add('on');
+        document.getElementById('ytTitle').textContent='Culto de Adoración Familiar';
+        document.getElementById('ytDate').textContent='EN VIVO · IGLESIA BÍBLICA POR SU GRACIA';
+      }
+    }catch(e){}
+  })();
+  // Próximas actividades: las actualiza una tarea automática en GitHub desde el calendario de Google (eventos.json)
+  (function(){
+    var fuentes=['https://raw.githubusercontent.com/leoriquelme/porsugracia-web/main/eventos.json','eventos.json'];
+    var M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    var D=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+    function partes(iso){var m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(iso);var dt=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));return {dia:+m[3],mes:M[+m[2]-1],sem:D[dt.getUTCDay()],hora:m[4]?m[4]+':'+m[5]:''}}
+    function pintar(data){
+      var v=(data&&data.eventos)||[]; if(!v.length) return;
+      var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date());
+      v=v.filter(function(e){return (e.termino||e.inicio).slice(0,10)>=hoy}).slice(0,6); if(!v.length) return;
+      document.getElementById('agenda').innerHTML=v.map(function(e){var a=partes(e.inicio);
+        return '<li><div class="d"><b>'+a.dia+'</b><span>'+a.mes+'</span></div><div><div class="t">'+esc(e.titulo)+'</div><div class="w">'+a.sem+(e.lugar?' · '+esc(e.lugar):'')+'</div></div>'+(e.todo_el_dia?'<span class="h">Todo el día</span>':'<span class="h">'+a.hora+'</span>')+'</li>'}).join('');
+      document.getElementById('agenda').hidden=false;
+      document.getElementById('calbox').hidden=true;
+    }
+    function intentar(i){ if(i>=fuentes.length) return;
+      fetch(fuentes[i],{cache:'no-store'}).then(function(r){if(!r.ok) throw 0; return r.json()}).then(function(d){if(!(d&&d.eventos&&d.eventos.length)) throw 0; pintar(d)}).catch(function(){intentar(i+1)}); }
     intentar(0);
   })();
   var btn=document.getElementById('menuBtn'), links=document.getElementById('links');

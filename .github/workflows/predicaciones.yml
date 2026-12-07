@@ -1,4 +1,4 @@
-name: Actualizar predicaciones
+name: Actualizar predicaciones y actividades
 
 on:
   schedule:
@@ -19,14 +19,20 @@ jobs:
         with:
           python-version: "3.12"
       - run: python .github/scripts/predicaciones.py
-      - name: Guardar si hay prédicas nuevas
+      - name: Próximas actividades del calendario
         run: |
-          if git diff --quiet -- predicaciones.json && git ls-files --error-unmatch predicaciones.json >/dev/null 2>&1; then
+          pip install --quiet icalendar recurring_ical_events
+          python .github/scripts/eventos.py
+        continue-on-error: true
+      - name: Guardar si hay cambios
+        run: |
+          git add -N predicaciones.json eventos.json 2>/dev/null || true
+          if git diff --quiet -- predicaciones.json eventos.json; then
             echo "Sin cambios"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add predicaciones.json
-          git commit -m "Actualizar últimas predicaciones"
+          git add predicaciones.json eventos.json
+          git commit -m "Actualizar predicaciones y actividades"
           git push
