@@ -1,1 +1,88 @@
-{"eventos": []}
+{
+ "eventos": [
+  {
+   "titulo": "Agradecimiento, oración y estudio biblico",
+   "inicio": "2026-12-10T19:30:00-03:00",
+   "termino": "2026-12-10T22:00:00-03:00",
+   "todo_el_dia": false,
+   "lugar": "Huáscar 1065, Maipú, Región Metropolitana, Chile"
+  },
+  {
+   "titulo": "Reunión de miembros",
+   "inicio": "2026-12-12T17:00:00-03:00",
+   "termino": "2026-12-12T19:00:00-03:00",
+   "todo_el_dia": false,
+   "lugar": ""
+  },
+  {
+   "titulo": "Culto de Adoración",
+   "inicio": "2026-12-13T11:00:00-03:00",
+   "termino": "2026-12-13T13:00:00-03:00",
+   "todo_el_dia": false,
+   "lugar": "Huáscar 1065, Maipú, Región Metropolitana, Chile"
+  },
+  {
+   "titulo": "Agradecimiento, oración y estudio biblico",
+   "inicio": "2026-12-17T19:30:00-03:00",
+   "termino": "2026-12-17T22:00:00-03:00",
+   "todo_el_dia": false,
+   "lugar": "Huáscar 1065, Maipú, Región Metropolitana, Chile"
+  },
+  {
+   "titulo": "ASEO GENERAL",
+   "inicio": "2026-12-19T09:00:00-03:00",
+   "termino": "2026-12-19T13:00:00-03:00",
+   "todo_el_dia": false,
+   "lugar": ""
+  },
+  {
+   "titulo": "PROGRAMA DE NAVIDAD",
+   "inicio": "2026-12-20",
+   "termino": "2026-12-20",
+   "todo_el_dia": true,
+   "lugar": ""
+  },
+  {
+   "titulo": "Culto de Adoración",
+   "inicio": "2026-12-20T11:00:00-03:00",
+   "termino": "2026-12-20T13:00:00-03:00",
+   "todo_el_dia": false,
+   "lugar": "Huáscar 1065, Maipú, Región Metropolitana, Chile"
+  },
+  {
+   "titulo": "Agradecimiento, oración y estudio biblico",
+   "inicio": "2026-12-23T19:30:00-03:00",
+   "termino": "2026-12-23T22:00:00-03:00",
+   "todo_el_dia": false,
+   "lugar": "Huáscar 1065, Maipú, Región Metropolitana, Chile"
+  },
+  {
+   "titulo": "CULTO ACCION DE GRACIAS",
+   "inicio": "2026-12-27",
+   "termino": "2026-12-27",
+   "todo_el_dia": true,
+   "lugar": ""
+  },
+  {
+   "titulo": "Culto de Adoración",
+   "inicio": "2026-12-27T11:00:00-03:00",
+   "termino": "2026-12-27T13:00:00-03:00",
+   "todo_el_dia": false,
+   "lugar": "Huáscar 1065, Maipú, Región Metropolitana, Chile"
+  },
+  {
+   "titulo": "Agradecimiento, oración y estudio biblico",
+   "inicio": "2026-12-30T19:30:00-03:00",
+   "termino": "2026-12-30T22:00:00-03:00",
+   "todo_el_dia": false,
+   "lugar": "Huáscar 1065, Maipú, Región Metropolitana, Chile"
+  },
+  {
+   "titulo": "Culto de Adoración",
+   "inicio": "2027-01-03T11:00:00-03:00",
+   "termino": "2027-01-03T13:00:00-03:00",
+   "todo_el_dia": false,
+   "lugar": "Huáscar 1065, Maipú, Región Metropolitana, Chile"
+  }
+ ]
+}
