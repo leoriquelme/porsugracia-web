@@ -7,13 +7,21 @@
 <meta name="description" content="Qué esperar en tu primera visita a la Iglesia Bíblica Por su Gracia en Maipú: horario, duración, niños, estacionamiento y desayuno.">
 <meta property="og:title" content="Nuevo aquí · Iglesia Bíblica Por su Gracia">
 <meta property="og:description" content="Qué esperar en tu primera visita a la Iglesia Bíblica Por su Gracia en Maipú: horario, duración, niños, estacionamiento y desayuno.">
-<meta property="og:image" content="https://porsugracia.cl/img/logo.png">
+<link rel="canonical" href="https://porsugracia.cl/nuevo.html">
+<meta property="og:url" content="https://porsugracia.cl/nuevo.html">
+<meta property="og:site_name" content="Iglesia Bíblica Por su Gracia">
+<meta property="og:locale" content="es_CL">
+<meta property="og:image" content="https://porsugracia.cl/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f1a">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="img/logo-marca.png">
 <link rel="apple-touch-icon" href="img/logo-marca.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..700&family=Inter+Tight:wght@400..600&family=JetBrains+Mono:wght@400..500&display=swap">
 <style>
 /* Layout: bandas a todo el ancho, una idea por pantalla; luz cálida sobre tinta azul profunda (la gracia como luz) */
 :root{
@@ -30,6 +38,7 @@
 :root[data-theme="light"]{ --bg:#f5f4f0; --fg:#10141f; --panel:#ffffff; --line:#d9dce4; --mute:#5c6477; --light:#8a7d1f; --light-soft:#8a7d1f18; --lime:#b9bd3c; --gold:#a8913a; color-scheme:light }
 
 *{box-sizing:border-box}
+html{scroll-padding-top:72px}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--light);outline-offset:3px;border-radius:4px}
@@ -117,11 +126,11 @@ section{padding-block:clamp(72px,11vw,140px);border-bottom:1px solid var(--line)
 @media (max-width:760px){.times{grid-template-columns:1fr}.time,.time + .time{padding-left:0;border-left:0}}
 
 /* foto a pantalla completa */
-.photo{position:relative;height:clamp(380px,60vw,680px);border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0b0f1a00 35%,#0b0f1acc 100%),url("img/congregacion.jpg") center 70%/cover no-repeat,#1a2238;display:flex;align-items:flex-end}
+.photo{position:relative;height:clamp(380px,60vw,680px);border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0b0f1a00 35%,#0b0f1acc 100%),url("img/congregacion.webp") center 70%/cover no-repeat,#1a2238;display:flex;align-items:flex-end}
 .photo blockquote{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(22px,3.4vw,40px);line-height:1.2;color:#eef0f5;max-width:24ch}
 .photo cite{display:block;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;font-style:normal;color:#d8da68}
 .photo .tag{position:absolute;top:20px;right:max(24px, env(safe-area-inset-right, 0px));font-family:var(--mono);font-size:11px;color:#eef0f5aa;border:1px dashed #eef0f566;padding:6px 10px;border-radius:6px}
-@media (max-width:700px){.photo{height:auto;display:block;background:var(--bg)}.photo::before{content:"";display:block;aspect-ratio:3/2;max-width:100%;background:url("img/congregacion.jpg") center/cover no-repeat}.photo .wrap{padding-block:28px 40px}.photo blockquote{color:var(--fg)}}
+@media (max-width:700px){.photo{height:auto;display:block;background:var(--bg)}.photo::before{content:"";display:block;aspect-ratio:3/2;max-width:100%;background:url("img/congregacion.webp") center/cover no-repeat}.photo .wrap{padding-block:28px 40px}.photo blockquote{color:var(--fg)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .photo .wrap{width:100%;padding-block:56px}
 
@@ -257,11 +266,11 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
     <a class="brand" href="index.html"><img class="mark" src="img/logo-marca.png" alt="" width="160" height="160">Por su Gracia</a>
     <nav class="links" id="links" aria-label="Principal">
       <a href="nuevo.html" aria-current="page">Nuevo aquí</a>
-      <a href="index.html#noticias">Noticias</a>
       <a href="index.html#horarios">Horarios</a>
       <a href="index.html#predicaciones">Predicaciones</a>
       <a href="index.html#nosotros">Quiénes somos</a>
       <a href="index.html#pastor">Pastores</a>
+      <a href="index.html#ministerios">Ministerios</a>
       <a href="index.html#visitanos">Visítanos</a>
       <a href="misiones.html">Misiones</a>
       <a href="index.html#ofrendar">Ofrendar</a>
@@ -316,7 +325,7 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
 <a class="wa" href="https://wa.me/56963536692?text=Hola%2C%20les%20escribo%20desde%20la%20p%C3%A1gina%20web%20de%20la%20iglesia." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.39 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg><span>Escríbenos</span></a>
 <footer>
   <div class="wrap">
-    <div class="brandcol"><img class="logo" src="img/logo.png" alt="Logo Iglesia Bíblica Por su Gracia" width="523" height="640"><div class="big">Caminando juntos, por su gracia.</div></div>
+    <div class="brandcol"><img class="logo" src="img/logo-300.webp" alt="Logo Iglesia Bíblica Por su Gracia" width="300" height="367" loading="lazy"><div class="big">Caminando juntos, por su gracia.</div></div>
     <div class="social">
       <a class="chip" href="https://www.youtube.com/@ibporsugracia" target="_blank" rel="noopener">YouTube</a>
       <a class="chip" href="https://www.instagram.com/ib_porsugracia/" target="_blank" rel="noopener">Instagram</a>
