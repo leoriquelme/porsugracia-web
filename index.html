@@ -252,7 +252,10 @@ a.chip:hover{border-color:var(--light)}
 .min h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15}
 .min p{color:var(--mute);font-size:15px}
 .min .note{margin-top:auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-@media (max-width:860px){.mins{grid-template-columns:1fr}.min{min-height:0}}
+.min.wide{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:0;padding:0;min-height:0}
+.min.wide .art{margin:0;height:auto;min-height:300px;border-bottom:0;border-right:1px solid var(--line)}
+.min.wide .txt{display:flex;flex-direction:column;gap:12px;padding:32px;justify-content:center}
+@media (max-width:860px){.mins{grid-template-columns:1fr}.min{min-height:0}.min.wide{grid-template-columns:1fr}.min.wide .art{min-height:0;aspect-ratio:4/3;border-right:0;border-bottom:1px solid var(--line)}}
 /* pastor */
 .families{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .family{display:grid;gap:22px;align-content:start;min-width:0}
@@ -482,6 +485,15 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
         <p>Además del culto, nos reunimos en grupos para crecer en la Palabra, orar y acompañarnos. Si quieres participar, escríbenos.</p>
       </div>
       <div class="mins">
+        <article class="min wide">
+          <div class="art"><img src="img/ministerio-jovenes.webp" alt="Grupo de jóvenes de la iglesia reunidos en el salón" width="1024" height="768" loading="lazy"></div>
+          <div class="txt">
+            <span class="when">Jóvenes</span>
+            <h3>Ministerio de Jóvenes</h3>
+            <p>Un espacio para que los jóvenes conozcan a Jesús, estudien la Biblia juntos y crezcan en amistad y servicio dentro de la iglesia.</p>
+            <a class="chip" href="https://wa.me/56963536692?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20del%20Ministerio%20de%20J%C3%B3venes." target="_blank" rel="noopener" style="align-self:flex-start">Pregunta por las reuniones</a>
+          </div>
+        </article>
         <article class="min">
           <div class="art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="20"/></svg></div>
           <h3>Reunión de Mujeres</h3>
