@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Canasta para el Pastor · Iglesia Bíblica Por su Gracia</title>
+<meta name="claude:search" content="Hoja de inscripción privada para la canasta navideña y el aguinaldo del Pastor. Cada hermano o familia anota su nombre y elige llevar un producto o aportar un monto en mercadería o en dinero. Muestra la lista de anotados, los productos cubiertos y el total reunido, con el estilo azul profundo y luz dorada del sitio.">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" type="image/png" href="img/logo-marca.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..700&family=Inter+Tight:wght@400..600&display=swap">
+<style>
+/*
+VOICE: cálida, de familia de fe; sencilla para hermanos de todas las edades.
+IDEA: una canasta que se va llenando con lo que cada familia trae.
+PICTURE: el formulario mismo, junto a una canasta dibujada que sube con cada aporte.
+COLOUR and TYPE: los del sitio: tinta azul #0b0f1a, luz dorada #cfc35a a #bfa94f; Unbounded + Inter Tight.
+LAYOUT: barra con logo, banda con título y canasta, formulario y lista lado a lado (apilados en celular).
+*/
+:root{
+  --ink:#0b0f1a; --ink-2:#121828; --line:#263048;
+  --paper:#eef0f5; --mute:#97a0b5; --light:#cfc35a; --light-soft:#cfc35a22; --lime:#d8da68; --gold:#bfa94f;
+  --ok:#7fd4a0; --err:#ff8f86;
+  --display:"Unbounded","Avenir Next",system-ui,sans-serif;
+  --body:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --bg:var(--ink); --fg:var(--paper); --panel:var(--ink-2); --field:#0e1322;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#f5f4f0; --fg:#10141f; --panel:#ffffff; --field:#f8f7f3; --line:#d9dce4; --mute:#5c6477; --light:#8a7d1f; --light-soft:#8a7d1f18; --lime:#b9bd3c; --gold:#a8913a; --ok:#2f7a4d; --err:#b3261e; color-scheme:light } }
+:root[data-theme="light"]{ --bg:#f5f4f0; --fg:#10141f; --panel:#ffffff; --field:#f8f7f3; --line:#d9dce4; --mute:#5c6477; --light:#8a7d1f; --light-soft:#8a7d1f18; --lime:#b9bd3c; --gold:#a8913a; --ok:#2f7a4d; --err:#b3261e; color-scheme:light }
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0;letter-spacing:-.01em;line-height:1.1}
+p{margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.nav{border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:var(--display);font-size:15px;font-weight:500}
+.brand img{width:34px;height:34px}
+.nav small{color:var(--mute);font-size:14px}
+.hero{border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 80% 20%,var(--light-soft),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(32px,6vw,72px)}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:400}
+.hero h1 strong{font-weight:700;display:block;background:linear-gradient(100deg,var(--lime),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{margin-top:18px;color:var(--mute);max-width:52ch}
+.when{display:inline-block;margin-top:22px;padding:9px 16px;border:1px solid var(--light);border-radius:999px;color:var(--light);font-weight:600;font-size:15px}
+.basket{width:100%;max-width:320px;justify-self:center}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;padding-block:32px 56px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.card h2{font-size:22px;margin-bottom:6px}
+.sub{color:var(--mute);margin-bottom:14px;font-size:15px}
+label{display:block;font-weight:600;margin:18px 0 6px}
+.hint{font-weight:400;color:var(--mute);font-size:14px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--fg)}
+input:focus,textarea:focus{outline:2px solid var(--light);outline-offset:1px}
+button:focus-visible,.opt:focus-within{outline:2px solid var(--light);outline-offset:2px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;margin:0;background:var(--field)}
+.opt input{position:absolute;opacity:0;pointer-events:none;width:1px}
+.opt b{display:block;font-size:15px}.opt span{font-size:13px;color:var(--mute);font-weight:400}
+.opt:has(input:checked){border-color:var(--light);background:var(--light-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:34px}
+.chip:hover{border-color:var(--light)}
+.chip.taken{color:var(--mute);text-decoration:line-through}
+.row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.money{position:relative}.money::before{content:"$";position:absolute;left:14px;top:12px;color:var(--mute)}.money input{padding-left:28px}
+.hide{display:none!important}
+.go{margin-top:24px;width:100%;min-height:52px;border:0;border-radius:999px;background:linear-gradient(100deg,var(--lime),var(--gold));color:#10141f;font:600 17px var(--body);cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:12px;font-weight:600;min-height:1.5em}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+.pay{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--light-soft);font-size:15px;white-space:pre-line}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 16px}
+.t{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.t b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(18px,2.6vw,24px);white-space:nowrap}
+.t span{font-size:13px;color:var(--mute)}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;flex-wrap:wrap;gap:4px 12px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
+.who{font-weight:600;flex:1 1 40%}
+.what{flex:1 1 40%;color:var(--mute)}
+.tag{font-size:12px;border-radius:999px;padding:2px 9px;background:var(--light-soft);color:var(--light);white-space:nowrap}
+.empty{color:var(--mute)}
+.gate{max-width:560px;margin:56px auto;text-align:center}
+.gate h2{font-size:24px;margin-bottom:12px}.gate p{color:var(--mute)}
+.note{color:var(--mute);font-size:13px;padding-bottom:12px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:24px 36px;text-align:center}
+@media (max-width:780px){.hero .wrap,.grid{grid-template-columns:minmax(0,1fr)}.basket{max-width:220px;order:-1}.opts{grid-template-columns:minmax(0,1fr)}.nav small{display:none}}
+@media (prefers-reduced-motion:no-preference){#fill{transition:transform .9s cubic-bezier(.2,.8,.2,1)}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo-marca.png" alt="" width="160" height="160">Por su Gracia</a>
+    <small>Página privada para hermanos</small>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Canasta navideña <strong>para nuestro Pastor</strong></h1>
+      <p>Queremos bendecir a nuestro Pastor y su familia en esta Navidad. Anota tu nombre o el de tu familia y cuéntanos qué llevarás, o con cuánto deseas aportar en mercadería o en el aguinaldo.</p>
+      <span class="when" id="when">Entrega: domingo 20 de diciembre</span>
+    </div>
+    <svg class="basket" viewBox="0 0 300 240" role="img" aria-label="Canasta que se va llenando con los aportes">
+      <defs><clipPath id="inside"><path d="M40 112 H260 L236 214 Q232 226 218 226 H82 Q68 226 64 214 Z"/></clipPath></defs>
+      <path d="M78 112 Q150 10 222 112" fill="none" stroke="#bfa94f" stroke-width="12" stroke-linecap="round"/>
+      <path d="M80 110 Q150 22 220 110" fill="none" stroke="#e6e08a" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+      <g clip-path="url(#inside)">
+        <g id="fill" style="transform:translateY(118px)">
+          <circle cx="96" cy="116" r="26" fill="#b8322f"/><circle cx="88" cy="106" r="7" fill="#ef8a7f" opacity=".6"/>
+          <rect x="124" y="74" width="30" height="66" rx="8" fill="#2f6b4f"/><rect x="130" y="64" width="18" height="16" rx="4" fill="#234f3b"/>
+          <ellipse cx="196" cy="112" rx="40" ry="26" fill="#d9a441"/><path d="M164 106 Q196 92 228 106" stroke="#f3d791" stroke-width="4" fill="none"/>
+          <circle cx="246" cy="124" r="20" fill="#e6773a"/>
+          <rect x="50" y="130" width="210" height="60" fill="#6b4a1a"/>
+        </g>
+      </g>
+      <path d="M40 112 H260 L236 214 Q232 226 218 226 H82 Q68 226 64 214 Z" fill="#bfa94f" opacity=".12"/>
+      <g stroke="#bfa94f" stroke-width="2" opacity=".5"><path d="M46 140 H254"/><path d="M53 168 H247"/><path d="M60 196 H241"/></g>
+      <path d="M40 112 H260 L236 214 Q232 226 218 226 H82 Q68 226 64 214 Z" fill="none" stroke="#cfc35a" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="32" y="104" width="236" height="16" rx="8" fill="#bfa94f"/>
+      <rect x="32" y="104" width="236" height="5" rx="2.5" fill="#f0ec9c" opacity=".55"/>
+    </svg>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="gate hide" id="gate">
+    <h2 id="gate-t">Este enlace no está completo</h2>
+    <p id="gate-p">Esta página es solo para los hermanos de la iglesia. Pide el enlace completo a quien organiza la canasta.</p>
+  </div>
+
+  <div class="grid" id="app">
+    <section class="card" aria-labelledby="f-t">
+      <h2 id="f-t">Anótate aquí</h2>
+      <p class="sub">Solo toma un minuto. Puedes anotarte más de una vez si llevarás varias cosas.</p>
+      <form id="f" novalidate>
+        <label for="nombre">Tu nombre o el de tu familia</label>
+        <input id="nombre" maxlength="80" autocomplete="name" placeholder="Ej.: Familia González Pérez">
+
+        <label id="tipo-l">¿Cómo quieres aportar?</label>
+        <div class="opts" role="radiogroup" aria-labelledby="tipo-l">
+          <label class="opt"><input type="radio" name="tipo" value="producto" checked><b>Llevo un producto</b><span>Algo para la canasta</span></label>
+          <label class="opt"><input type="radio" name="tipo" value="mercaderia"><b>Aporto en mercadería</b><span>Indico un monto</span></label>
+          <label class="opt"><input type="radio" name="tipo" value="dinero"><b>Aguinaldo en plata</b><span>Aporte en dinero</span></label>
+        </div>
+
+        <div id="box-prod">
+          <label for="producto">¿Qué llevarás? <span class="hint">Toca una idea o escribe la tuya</span></label>
+          <div class="row2">
+            <input id="producto" maxlength="80" placeholder="Ej.: Pan de pascua">
+            <input id="cantidad" maxlength="30" placeholder="Cantidad" aria-label="Cantidad">
+          </div>
+          <div class="chips" id="chips"></div>
+        </div>
+
+        <div id="box-monto" class="hide">
+          <label for="monto">¿Cuánto deseas aportar? <span class="hint">En pesos</span></label>
+          <div class="money"><input id="monto" inputmode="numeric" maxlength="12" placeholder="10.000"></div>
+          <div class="pay hide" id="pay"></div>
+        </div>
+
+        <label for="nota">Comentario <span class="hint">Opcional</span></label>
+        <textarea id="nota" maxlength="200" rows="2" placeholder="Ej.: Lo llevo el domingo al culto"></textarea>
+
+        <button class="go" id="go" type="submit">Anotarme</button>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="l-t">
+      <h2 id="l-t">Ya se anotaron</h2>
+      <p class="sub">Revisa la lista para no repetir productos.</p>
+      <div class="totals">
+        <div class="t"><b id="n-fam">0</b><span>anotados</span></div>
+        <div class="t"><b id="n-prod">0</b><span>productos</span></div>
+        <div class="t"><b id="n-plata">$0</b><span>en aportes</span></div>
+      </div>
+      <ul class="list" id="list"><li class="empty">Cargando…</li></ul>
+    </section>
+  </div>
+  <p class="note hide" id="demo">Modo de prueba: lo que anotes aquí se guarda solo en este navegador.</p>
+</div>
+
+<footer><div class="wrap">Iglesia Bíblica Por su Gracia · “Dios ama al dador alegre” (2 Corintios 9:7)</div></footer>
+
+<script>
+{
+// ===== CONFIGURACIÓN: edita solo esta parte =====
+const CONFIG = {
+  // URL de la aplicación web de Google Apps Script (termina en /exec). Ver canasta-pastor/LEEME.md.
+  API_URL: "",
+  ENTREGA: "Entrega: domingo 20 de diciembre",
+  // Datos para transferir el aguinaldo. Déjalo vacío ("") para no mostrarlos.
+  DATOS_TRANSFERENCIA: "",
+  IDEAS: ["Pan de pascua","Ingredientes cola de mono","Café","Té","Azúcar","Aceite","Arroz","Fideos","Harina","Leche","Duraznos en conserva","Chocolates","Galletas","Mermelada","Atún","Legumbres","Frutos secos","Bebidas","Jugos","Pollo o pavo"]
+};
+// =================================================
+
+const $ = id => document.getElementById(id);
+const fmt = n => "$" + Math.round(n).toLocaleString("es-CL");
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// La clave llega en el enlace (…/canasta-pastor.html#k=CLAVE) y se recuerda en este navegador.
+const fromHash = (location.hash.match(/k=([^&]+)/) || [])[1];
+if (fromHash) { store.set("canasta-clave", decodeURIComponent(fromHash)); }
+const CLAVE = fromHash ? decodeURIComponent(fromHash) : store.get("canasta-clave");
+const DEMO = !CONFIG.API_URL && location.hash === "#demo";
+const DKEY = "canasta-pastor-demo";
+let rows = [];
+let total = 0; // el servidor solo entrega el total en dinero, no el monto de cada persona
+
+$("when").textContent = CONFIG.ENTREGA;
+if (CONFIG.DATOS_TRANSFERENCIA) $("pay").textContent = CONFIG.DATOS_TRANSFERENCIA;
+
+function gate(title, text){
+  $("app").classList.add("hide"); $("gate").classList.remove("hide");
+  if (title) $("gate-t").textContent = title;
+  if (text) $("gate-p").textContent = text;
+}
+
+const tipo = () => document.querySelector('input[name=tipo]:checked').value;
+function syncTipo(){
+  const t = tipo();
+  $("box-prod").classList.toggle("hide", t !== "producto");
+  $("box-monto").classList.toggle("hide", t === "producto");
+  $("pay").classList.toggle("hide", !(t === "dinero" && CONFIG.DATOS_TRANSFERENCIA));
+}
+document.querySelectorAll('input[name=tipo]').forEach(r => r.addEventListener("change", syncTipo));
+
+function renderChips(){
+  const taken = new Set(rows.filter(r => r.tipo === "producto").map(r => norm(r.producto)));
+  const box = $("chips"); box.textContent = "";
+  for (const idea of CONFIG.IDEAS){
+    const b = document.createElement("button");
+    const t = taken.has(norm(idea));
+    b.type = "button"; b.className = "chip" + (t ? " taken" : ""); b.textContent = idea;
+    if (t) b.title = "Alguien ya lo lleva, pero puedes sumarte";
+    b.addEventListener("click", () => { $("producto").value = idea; $("cantidad").focus(); });
+    box.appendChild(b);
+  }
+}
+
+function render(){
+  const list = $("list"); list.textContent = "";
+  $("n-fam").textContent = new Set(rows.map(r => norm(r.nombre))).size;
+  $("n-prod").textContent = rows.filter(r => r.tipo === "producto").length;
+  $("n-plata").textContent = fmt(total);
+  if (!rows.length){
+    const li = document.createElement("li"); li.className = "empty";
+    li.textContent = "Aún no hay nadie anotado. ¡Sé el primero!";
+    list.appendChild(li);
+  }
+  for (const r of rows.slice().reverse()){
+    const li = document.createElement("li");
+    const w = document.createElement("span"); w.className = "who"; w.textContent = r.nombre;
+    const d = document.createElement("span"); d.className = "what";
+    const g = document.createElement("span"); g.className = "tag";
+    if (r.tipo === "producto"){ d.textContent = r.producto + (r.cantidad ? " · " + r.cantidad : ""); g.textContent = "Producto"; }
+    else if (r.tipo === "mercaderia"){ d.textContent = "Aporte en mercadería"; g.textContent = "Mercadería"; }
+    else { d.textContent = "Aporte al aguinaldo"; g.textContent = "Aguinaldo"; }
+    li.append(w, d, g); list.appendChild(li);
+  }
+  renderChips();
+  $("fill").style.transform = "translateY(" + (118 - Math.min(1, rows.length / 25) * 108) + "px)";
+}
+
+const demoLoad = () => { try { return JSON.parse(store.get(DKEY)) || []; } catch(e){ return []; } };
+const sumDemo = () => rows.reduce((s, r) => s + (Number(r.monto) || 0), 0);
+
+async function api(opts){
+  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const url = opts ? CONFIG.API_URL : CONFIG.API_URL + "?k=" + encodeURIComponent(CLAVE);
+    const res = await fetch(url, Object.assign({signal: ctl.signal}, opts || {}));
+    return await res.json();
+  } finally { clearTimeout(timer); }
+}
+
+async function load(){
+  if (DEMO){ $("demo").classList.remove("hide"); rows = demoLoad(); total = sumDemo(); render(); return; }
+  if (!CONFIG.API_URL){ gate("Muy pronto", "La inscripción para la canasta del Pastor se abrirá en los próximos días."); return; }
+  if (!CLAVE){ gate(); return; }
+  try {
+    const data = await api();
+    if (data.error === "clave"){ gate(); return; }
+    rows = Array.isArray(data.filas) ? data.filas : [];
+    total = Number(data.total) || 0;
+    render();
+  } catch(e){
+    $("list").textContent = "";
+    const li = document.createElement("li"); li.className = "empty";
+    li.textContent = "No se pudo cargar la lista. Revisa tu conexión y vuelve a abrir la página.";
+    $("list").appendChild(li);
+  }
+}
+
+function say(t, ok){ const m = $("msg"); m.textContent = t; m.className = "msg " + (ok ? "ok" : "err"); }
+
+$("monto").addEventListener("input", e => {
+  const d = e.target.value.replace(/\D/g, "");
+  e.target.value = d ? Number(d).toLocaleString("es-CL") : "";
+});
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const t = tipo();
+  const r = {
+    k: CLAVE,
+    nombre: $("nombre").value.trim(),
+    tipo: t,
+    producto: t === "producto" ? $("producto").value.trim() : "",
+    cantidad: t === "producto" ? $("cantidad").value.trim() : "",
+    monto: t === "producto" ? 0 : Number($("monto").value.replace(/\D/g, "")) || 0,
+    nota: $("nota").value.trim()
+  };
+  if (!r.nombre){ say("Por favor escribe tu nombre o el de tu familia.", false); $("nombre").focus(); return; }
+  if (t === "producto" && !r.producto){ say("Cuéntanos qué producto llevarás.", false); $("producto").focus(); return; }
+  if (t !== "producto" && r.monto < 100){ say("Indica el monto que deseas aportar.", false); $("monto").focus(); return; }
+  $("go").disabled = true; say("Guardando…", true);
+  try {
+    if (DEMO){
+      delete r.k; rows = demoLoad().concat([r]); store.set(DKEY, JSON.stringify(rows)); total = sumDemo();
+    } else {
+      const data = await api({method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(r)});
+      if (!data.ok) throw new Error(data.error || "error");
+      rows = Array.isArray(data.filas) ? data.filas : rows;
+      total = Number(data.total) || total;
+    }
+    render();
+    say("¡Gracias, " + r.nombre + "! Quedaste anotado. Dios te bendiga.", true);
+    for (const id of ["producto", "cantidad", "monto", "nota"]) $(id).value = "";
+  } catch(err){
+    say("No se pudo guardar. Intenta de nuevo en un momento.", false);
+  } finally { $("go").disabled = false; }
+});
+
+window.addEventListener("hashchange", () => location.reload());
+syncTipo(); renderChips(); load();
+}
+</script>
+</body>
+</html>
