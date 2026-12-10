@@ -16,7 +16,7 @@ Los domingos de 10:50 a 13:15 (hora de Chile) el botón "Ver en vivo" se pone ro
 
 ## Canasta para el Pastor (página privada)
 
-`canasta-pastor.html` es una página que no aparece en el menú ni en el buscador (`noindex`). Los hermanos se anotan con su nombre o familia y marcan una o varias formas de aportar: llevar un producto, un monto para mercadería o un aguinaldo en plata (cada aporte queda como una fila en la planilla). Las inscripciones se guardan en una planilla de Google; la página solo muestra los productos ya cubiertos, cuántos se han anotado y el total reunido (los nombres y el monto de cada persona se ven solo en la planilla).
+`canasta-pastor.html` es una página que no aparece en el menú ni en el buscador (`noindex`). Los hermanos se anotan con su nombre o familia y marcan una o varias formas de aportar: llevar un producto, un monto para mercadería o un aguinaldo monetario (cada aporte queda como una fila en la planilla). Las inscripciones se guardan en una planilla de Google; la página solo muestra los productos ya cubiertos, cuántos se han anotado y el total reunido (los nombres y el monto de cada persona se ven solo en la planilla).
 
 Solo funciona con el enlace completo, que lleva una clave: `https://porsugracia.cl/canasta-pastor.html#k=CLAVE`. La clave no está en el repositorio. Sin ella la página dice que el enlace no está completo. Para probar el diseño sin planilla: `canasta-pastor.html#demo`.
 
@@ -31,7 +31,7 @@ Solo funciona con el enlace completo, que lleva una clave: `https://porsugracia.
 
 Las inscripciones aparecen en la hoja "Inscripciones" de la planilla, con fecha, nombre, tipo, producto, cantidad, monto y comentario. Ahí puedes corregir o borrar filas. Si cambias el código del script, usa **Implementar > Administrar implementaciones > Editar > Nueva versión** para que la URL siga siendo la misma.
 
-En el mismo bloque CONFIGURACIÓN puedes cambiar la fecha de entrega, la lista de ideas de productos y los datos de la cuenta para transferir (`CUENTA`), que aparecen al marcar "Aporte para mercadería" o "Aguinaldo en plata".
+En el mismo bloque CONFIGURACIÓN puedes cambiar la fecha de entrega, la lista de ideas de productos y los datos de la cuenta para transferir (`CUENTA`), que aparecen al marcar "Aporte para mercadería" o "Aguinaldo monetario".
 
 ### Inscripciones de ejemplo
 
