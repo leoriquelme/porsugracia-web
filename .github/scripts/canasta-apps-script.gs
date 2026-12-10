@@ -32,19 +32,22 @@ function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-// Lo que ven los hermanos: nombres y productos, y solo el TOTAL en dinero (no el monto de cada uno).
+// Lo que ven los hermanos: productos, cuántos se anotaron y el TOTAL en dinero.
+// Nunca nombres ni montos de cada persona: eso queda solo en la planilla.
 function lista_() {
   const h = hoja_();
   const n = h.getLastRow() - 1;
-  if (n < 1) return { ok: true, filas: [], total: 0 };
+  if (n < 1) return { ok: true, filas: [], total: 0, anotados: 0 };
   const datos = h.getRange(2, 1, n, COLUMNAS.length).getValues();
   const inverso = { 'Producto': 'producto', 'Mercadería (monto)': 'mercaderia', 'Aguinaldo en plata': 'dinero' };
   let total = 0;
+  const personas = {};
   const filas = datos.filter(f => f[1]).map(f => {
     total += Number(f[5]) || 0;
-    return { nombre: String(f[1]), tipo: inverso[f[2]] || 'producto', producto: String(f[3]), cantidad: String(f[4]) };
+    personas[String(f[1]).trim().toLowerCase()] = true;
+    return { tipo: inverso[f[2]] || 'producto', producto: String(f[3]), cantidad: String(f[4]) };
   });
-  return { ok: true, filas: filas, total: total };
+  return { ok: true, filas: filas, total: total, anotados: Object.keys(personas).length };
 }
 
 function texto_(v, max) {
@@ -81,4 +84,34 @@ function doPost(e) {
     lock.releaseLock();
   }
   return json_(lista_());
+}
+
+// ===== Ejemplos para ver cómo luce la página =====
+// En Apps Script elige la función en la lista de arriba y presiona "Ejecutar".
+// agregarEjemplos: agrega 9 filas marcadas con "EJEMPLO" en Comentario.
+// borrarEjemplos: borra solo las filas marcadas con "EJEMPLO"; las inscripciones reales no se tocan.
+const MARCA_EJEMPLO = 'EJEMPLO';
+
+function agregarEjemplos() {
+  const h = hoja_();
+  const ahora = new Date();
+  [
+    ['Familia Muñoz', 'Producto', 'Pan de pascua', '2', ''],
+    ['Hna. Carmen', 'Producto', 'Café', '1 frasco', ''],
+    ['Familia Rojas', 'Producto', 'Aceite', '2 botellas', ''],
+    ['Hno. Pedro', 'Mercadería (monto)', '', '', 15000],
+    ['Familia Díaz', 'Mercadería (monto)', '', '', 20000],
+    ['Hna. Rosa', 'Mercadería (monto)', '', '', 10000],
+    ['Familia Torres', 'Aguinaldo en plata', '', '', 30000],
+    ['Hno. Luis', 'Aguinaldo en plata', '', '', 20000],
+    ['Familia Vega', 'Aguinaldo en plata', '', '', 25000]
+  ].forEach(f => h.appendRow([ahora, f[0], f[1], f[2], f[3], f[4], MARCA_EJEMPLO]));
+}
+
+function borrarEjemplos() {
+  const h = hoja_();
+  const n = h.getLastRow();
+  for (let fila = n; fila >= 2; fila--) {
+    if (String(h.getRange(fila, 7).getValue()).trim() === MARCA_EJEMPLO) h.deleteRow(fila);
+  }
 }
