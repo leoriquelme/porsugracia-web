@@ -144,7 +144,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
         <label id="tipo-l">¿Cómo quieres aportar?</label>
         <div class="opts" role="radiogroup" aria-labelledby="tipo-l">
           <label class="opt"><input type="radio" name="tipo" value="producto" checked><b>Llevo un producto</b><span>Algo para la canasta</span></label>
-          <label class="opt"><input type="radio" name="tipo" value="mercaderia"><b>Aporto en mercadería</b><span>Indico un monto</span></label>
+          <label class="opt"><input type="radio" name="tipo" value="mercaderia"><b>Aporte para mercadería</b><span>Indico un monto</span></label>
           <label class="opt"><input type="radio" name="tipo" value="dinero"><b>Aguinaldo en plata</b><span>Aporte en dinero</span></label>
         </div>
 
@@ -196,7 +196,7 @@ const CONFIG = {
   ENTREGA: "Entrega: domingo 20 de diciembre",
   // Datos para transferir el aguinaldo. Déjalo vacío ("") para no mostrarlos.
   DATOS_TRANSFERENCIA: "",
-  IDEAS: ["Pan de pascua","Ingredientes cola de mono","Café","Té","Azúcar","Aceite","Arroz","Fideos","Harina","Leche","Duraznos en conserva","Chocolates","Galletas","Mermelada","Atún","Legumbres","Frutos secos","Bebidas","Jugos","Pollo o pavo"]
+  IDEAS: ["Pan de pascua","Café","Té","Azúcar","Aceite","Arroz","Fideos","Harina","Leche","Duraznos en conserva","Chocolates","Galletas","Mermelada","Atún","Legumbres","Frutos secos","Bebidas","Jugos"]
 };
 // =================================================
 
@@ -261,7 +261,7 @@ function render(){
     const d = document.createElement("span"); d.className = "what";
     const g = document.createElement("span"); g.className = "tag";
     if (r.tipo === "producto"){ d.textContent = r.producto + (r.cantidad ? " · " + r.cantidad : ""); g.textContent = "Producto"; }
-    else if (r.tipo === "mercaderia"){ d.textContent = "Aporte en mercadería"; g.textContent = "Mercadería"; }
+    else if (r.tipo === "mercaderia"){ d.textContent = "Aporte para mercadería"; g.textContent = "Mercadería"; }
     else { d.textContent = "Aporte al aguinaldo"; g.textContent = "Aguinaldo"; }
     li.append(d, g); list.appendChild(li);
   }
