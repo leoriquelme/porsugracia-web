@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Canasta para el Pastor · Iglesia Bíblica Por su Gracia</title>
-<meta name="claude:search" content="Hoja de inscripción privada para la canasta navideña y el aguinaldo del Pastor. Cada hermano o familia anota su nombre y elige llevar un producto o aportar un monto en mercadería o en dinero. Muestra, sin nombres, los productos ya cubiertos, cuántos se han anotado y el total reunido, con el estilo azul profundo y luz dorada del sitio.">
+<meta name="claude:search" content="Hoja de inscripción privada para la canasta navideña y el aguinaldo del Pastor. Cada hermano o familia anota su nombre y elige llevar un producto, aportar un monto para mercadería, dar un aguinaldo en dinero, o varias de estas a la vez. Muestra, sin nombres, los productos ya cubiertos, cuántos se han anotado y el total reunido, con el estilo azul profundo y luz dorada del sitio.">
 <meta name="theme-color" content="#0b0f1a">
 <link rel="icon" type="image/png" href="img/logo-marca.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,6 +62,7 @@ button:focus-visible,.opt:focus-within{outline:2px solid var(--light);outline-of
 .opt input{position:absolute;opacity:0;pointer-events:none;width:1px}
 .opt b{display:block;font-size:15px}.opt span{font-size:13px;color:var(--mute);font-weight:400}
 .opt:has(input:checked){border-color:var(--light);background:var(--light-soft)}
+.opt:has(input:checked) b::before{content:"✓ ";color:var(--light)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chip{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:34px}
 .chip:hover{border-color:var(--light)}
@@ -141,11 +142,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
         <label for="nombre">Tu nombre o el de tu familia <span class="hint">Solo lo verá quien organiza</span></label>
         <input id="nombre" maxlength="80" autocomplete="name" placeholder="Ej.: Familia González Pérez">
 
-        <label id="tipo-l">¿Cómo quieres aportar?</label>
-        <div class="opts" role="radiogroup" aria-labelledby="tipo-l">
-          <label class="opt"><input type="radio" name="tipo" value="producto" checked><b>Llevo un producto</b><span>Algo para la canasta</span></label>
-          <label class="opt"><input type="radio" name="tipo" value="mercaderia"><b>Aporte para mercadería</b><span>Indico un monto</span></label>
-          <label class="opt"><input type="radio" name="tipo" value="dinero"><b>Aguinaldo en plata</b><span>Aporte en dinero</span></label>
+        <label id="tipo-l">¿Cómo quieres aportar? <span class="hint">Puedes marcar más de una opción</span></label>
+        <div class="opts" role="group" aria-labelledby="tipo-l">
+          <label class="opt"><input type="checkbox" name="tipo" value="producto" checked><b>Llevo un producto</b><span>Algo para la canasta</span></label>
+          <label class="opt"><input type="checkbox" name="tipo" value="mercaderia"><b>Aporte para mercadería</b><span>Indico un monto</span></label>
+          <label class="opt"><input type="checkbox" name="tipo" value="dinero"><b>Aguinaldo en plata</b><span>Aporte en dinero</span></label>
         </div>
 
         <div id="box-prod">
@@ -157,9 +158,14 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
           <div class="chips" id="chips"></div>
         </div>
 
-        <div id="box-monto" class="hide">
-          <label for="monto">¿Cuánto deseas aportar? <span class="hint">En pesos</span></label>
-          <div class="money"><input id="monto" inputmode="numeric" maxlength="12" placeholder="10.000"></div>
+        <div id="box-merc" class="hide">
+          <label for="monto-merc">¿Cuánto para mercadería? <span class="hint">En pesos</span></label>
+          <div class="money"><input id="monto-merc" class="monto" inputmode="numeric" maxlength="12" placeholder="10.000"></div>
+        </div>
+
+        <div id="box-plata" class="hide">
+          <label for="monto-plata">¿Cuánto para el aguinaldo en plata? <span class="hint">En pesos</span></label>
+          <div class="money"><input id="monto-plata" class="monto" inputmode="numeric" maxlength="12" placeholder="10.000"></div>
           <div class="pay hide" id="pay"></div>
         </div>
 
@@ -224,12 +230,14 @@ function gate(title, text){
   if (text) $("gate-p").textContent = text;
 }
 
-const tipo = () => document.querySelector('input[name=tipo]:checked').value;
+const tipos = () => [...document.querySelectorAll('input[name=tipo]:checked')].map(c => c.value);
+const casilla = t => document.querySelector('input[name=tipo][value="' + t + '"]');
 function syncTipo(){
-  const t = tipo();
-  $("box-prod").classList.toggle("hide", t !== "producto");
-  $("box-monto").classList.toggle("hide", t === "producto");
-  $("pay").classList.toggle("hide", !(t === "dinero" && CONFIG.DATOS_TRANSFERENCIA));
+  const t = tipos();
+  $("box-prod").classList.toggle("hide", !t.includes("producto"));
+  $("box-merc").classList.toggle("hide", !t.includes("mercaderia"));
+  $("box-plata").classList.toggle("hide", !t.includes("dinero"));
+  $("pay").classList.toggle("hide", !CONFIG.DATOS_TRANSFERENCIA);
 }
 document.querySelectorAll('input[name=tipo]').forEach(r => r.addEventListener("change", syncTipo));
 
@@ -314,43 +322,57 @@ async function load(){
 
 function say(t, ok){ const m = $("msg"); m.textContent = t; m.className = "msg " + (ok ? "ok" : "err"); }
 
-$("monto").addEventListener("input", e => {
+document.querySelectorAll(".monto").forEach(m => m.addEventListener("input", e => {
   const d = e.target.value.replace(/\D/g, "");
   e.target.value = d ? Number(d).toLocaleString("es-CL") : "";
-});
+}));
+const pesos = id => Number($(id).value.replace(/\D/g, "")) || 0;
 
+// Cada aporte marcado se guarda como una fila aparte en la planilla, con el mismo nombre.
 $("f").addEventListener("submit", async e => {
   e.preventDefault();
-  const t = tipo();
-  const r = {
-    k: CLAVE,
-    nombre: $("nombre").value.trim(),
-    tipo: t,
-    producto: t === "producto" ? $("producto").value.trim() : "",
-    cantidad: t === "producto" ? $("cantidad").value.trim() : "",
-    monto: t === "producto" ? 0 : Number($("monto").value.replace(/\D/g, "")) || 0,
-    nota: $("nota").value.trim()
-  };
-  if (!r.nombre){ say("Por favor escribe tu nombre o el de tu familia.", false); $("nombre").focus(); return; }
-  if (t === "producto" && !r.producto){ say("Cuéntanos qué producto llevarás.", false); $("producto").focus(); return; }
-  if (t !== "producto" && r.monto < 100){ say("Indica el monto que deseas aportar.", false); $("monto").focus(); return; }
+  const nombre = $("nombre").value.trim();
+  const nota = $("nota").value.trim();
+  const t = tipos();
+  if (!nombre){ say("Por favor escribe tu nombre o el de tu familia.", false); $("nombre").focus(); return; }
+  if (!t.length){ say("Marca al menos una forma de aportar.", false); casilla("producto").focus(); return; }
+  if (t.includes("producto") && !$("producto").value.trim()){ say("Cuéntanos qué producto llevarás.", false); $("producto").focus(); return; }
+  if (t.includes("mercaderia") && pesos("monto-merc") < 100){ say("Indica el monto para mercadería.", false); $("monto-merc").focus(); return; }
+  if (t.includes("dinero") && pesos("monto-plata") < 100){ say("Indica el monto del aguinaldo en plata.", false); $("monto-plata").focus(); return; }
+  const items = t.map((tipo, i) => ({
+    k: CLAVE, nombre, tipo,
+    producto: tipo === "producto" ? $("producto").value.trim() : "",
+    cantidad: tipo === "producto" ? $("cantidad").value.trim() : "",
+    monto: tipo === "mercaderia" ? pesos("monto-merc") : tipo === "dinero" ? pesos("monto-plata") : 0,
+    nota: i === 0 ? nota : ""
+  }));
+  const campos = {producto: ["producto", "cantidad"], mercaderia: ["monto-merc"], dinero: ["monto-plata"]};
   $("go").disabled = true; say("Guardando…", true);
+  let guardados = 0;
   try {
-    if (DEMO){
-      delete r.k; rows = demoLoad().concat([r]); store.set(DKEY, JSON.stringify(rows)); total = sumDemo();
-    } else {
-      const data = await api({method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(r)});
-      if (!data.ok) throw new Error(data.error || "error");
-      rows = Array.isArray(data.filas) ? data.filas : rows;
-      total = Number(data.total) || total;
-      anotados = Number(data.anotados) || anotados;
+    for (const r of items){
+      if (DEMO){
+        delete r.k; rows = demoLoad().concat([r]); store.set(DKEY, JSON.stringify(rows)); total = sumDemo();
+      } else {
+        const data = await api({method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(r)});
+        if (!data.ok) throw new Error(data.error || "error");
+        rows = Array.isArray(data.filas) ? data.filas : rows;
+        total = Number(data.total) || total;
+        anotados = Number(data.anotados) || anotados;
+      }
+      // Ya guardado: se desmarca para que un reintento no lo duplique.
+      guardados++;
+      casilla(r.tipo).checked = false;
+      for (const id of campos[r.tipo]) $(id).value = "";
+      $("nota").value = "";
     }
     render();
-    say("¡Gracias, " + r.nombre + "! Quedaste anotado. Dios te bendiga.", true);
-    for (const id of ["producto", "cantidad", "monto", "nota"]) $(id).value = "";
+    say("¡Gracias, " + nombre + "! Quedaste anotado. Dios te bendiga.", true);
+    casilla("producto").checked = true;
   } catch(err){
-    say("No se pudo guardar. Intenta de nuevo en un momento.", false);
-  } finally { $("go").disabled = false; }
+    render();
+    say(guardados ? "Se guardó parte de tu aporte, pero no todo. Lo que falta sigue marcado: presiona Anotarme de nuevo." : "No se pudo guardar. Intenta de nuevo en un momento.", false);
+  } finally { $("go").disabled = false; syncTipo(); }
 });
 
 window.addEventListener("hashchange", () => location.reload());
