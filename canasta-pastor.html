@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Canasta para el Pastor · Iglesia Bíblica Por su Gracia</title>
-<meta name="claude:search" content="Hoja de inscripción privada para la canasta navideña y el aguinaldo del Pastor. Cada hermano o familia anota su nombre y elige llevar un producto o aportar un monto en mercadería o en dinero. Muestra la lista de anotados, los productos cubiertos y el total reunido, con el estilo azul profundo y luz dorada del sitio.">
+<meta name="claude:search" content="Hoja de inscripción privada para la canasta navideña y el aguinaldo del Pastor. Cada hermano o familia anota su nombre y elige llevar un producto o aportar un monto en mercadería o en dinero. Muestra, sin nombres, los productos ya cubiertos, cuántos se han anotado y el total reunido, con el estilo azul profundo y luz dorada del sitio.">
 <meta name="theme-color" content="#0b0f1a">
 <link rel="icon" type="image/png" href="img/logo-marca.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,8 +79,7 @@ button:focus-visible,.opt:focus-within{outline:2px solid var(--light);outline-of
 .t span{font-size:13px;color:var(--mute)}
 ul.list{list-style:none;margin:0;padding:0}
 ul.list li{display:flex;flex-wrap:wrap;gap:4px 12px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
-.who{font-weight:600;flex:1 1 40%}
-.what{flex:1 1 40%;color:var(--mute)}
+.what{flex:1 1 60%}
 .tag{font-size:12px;border-radius:999px;padding:2px 9px;background:var(--light-soft);color:var(--light);white-space:nowrap}
 .empty{color:var(--mute)}
 .gate{max-width:560px;margin:56px auto;text-align:center}
@@ -139,7 +138,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
       <h2 id="f-t">Anótate aquí</h2>
       <p class="sub">Solo toma un minuto. Puedes anotarte más de una vez si llevarás varias cosas.</p>
       <form id="f" novalidate>
-        <label for="nombre">Tu nombre o el de tu familia</label>
+        <label for="nombre">Tu nombre o el de tu familia <span class="hint">Solo lo verá quien organiza</span></label>
         <input id="nombre" maxlength="80" autocomplete="name" placeholder="Ej.: Familia González Pérez">
 
         <label id="tipo-l">¿Cómo quieres aportar?</label>
@@ -173,8 +172,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
     </section>
 
     <section class="card" aria-labelledby="l-t">
-      <h2 id="l-t">Ya se anotaron</h2>
-      <p class="sub">Revisa la lista para no repetir productos.</p>
+      <h2 id="l-t">Lo que ya está cubierto</h2>
+      <p class="sub">Revisa la lista para no repetir productos. Los nombres de quienes aportan no se muestran.</p>
       <div class="totals">
         <div class="t"><b id="n-fam">0</b><span>anotados</span></div>
         <div class="t"><b id="n-prod">0</b><span>productos</span></div>
@@ -183,7 +182,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
       <ul class="list" id="list"><li class="empty">Cargando…</li></ul>
     </section>
   </div>
-  <p class="note hide" id="demo">Modo de prueba: lo que anotes aquí se guarda solo en este navegador.</p>
+  <p class="note hide" id="demo">Modo de prueba con inscripciones de ejemplo: lo que anotes aquí se guarda solo en este navegador.</p>
 </div>
 
 <footer><div class="wrap">Iglesia Bíblica Por su Gracia · “Dios ama al dador alegre” (2 Corintios 9:7)</div></footer>
@@ -210,10 +209,11 @@ const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},
 const fromHash = (location.hash.match(/k=([^&]+)/) || [])[1];
 if (fromHash) { store.set("canasta-clave", decodeURIComponent(fromHash)); }
 const CLAVE = fromHash ? decodeURIComponent(fromHash) : store.get("canasta-clave");
-const DEMO = !CONFIG.API_URL && location.hash === "#demo";
+const DEMO = location.hash === "#demo";
 const DKEY = "canasta-pastor-demo";
 let rows = [];
 let total = 0; // el servidor solo entrega el total en dinero, no el monto de cada persona
+let anotados = 0; // y cuántos se anotaron, sin nombres
 
 $("when").textContent = CONFIG.ENTREGA;
 if (CONFIG.DATOS_TRANSFERENCIA) $("pay").textContent = CONFIG.DATOS_TRANSFERENCIA;
@@ -248,7 +248,7 @@ function renderChips(){
 
 function render(){
   const list = $("list"); list.textContent = "";
-  $("n-fam").textContent = new Set(rows.map(r => norm(r.nombre))).size;
+  $("n-fam").textContent = anotados;
   $("n-prod").textContent = rows.filter(r => r.tipo === "producto").length;
   $("n-plata").textContent = fmt(total);
   if (!rows.length){
@@ -258,20 +258,31 @@ function render(){
   }
   for (const r of rows.slice().reverse()){
     const li = document.createElement("li");
-    const w = document.createElement("span"); w.className = "who"; w.textContent = r.nombre;
     const d = document.createElement("span"); d.className = "what";
     const g = document.createElement("span"); g.className = "tag";
     if (r.tipo === "producto"){ d.textContent = r.producto + (r.cantidad ? " · " + r.cantidad : ""); g.textContent = "Producto"; }
     else if (r.tipo === "mercaderia"){ d.textContent = "Aporte en mercadería"; g.textContent = "Mercadería"; }
     else { d.textContent = "Aporte al aguinaldo"; g.textContent = "Aguinaldo"; }
-    li.append(w, d, g); list.appendChild(li);
+    li.append(d, g); list.appendChild(li);
   }
   renderChips();
   $("fill").style.transform = "translateY(" + (118 - Math.min(1, rows.length / 25) * 108) + "px)";
 }
 
-const demoLoad = () => { try { return JSON.parse(store.get(DKEY)) || []; } catch(e){ return []; } };
-const sumDemo = () => rows.reduce((s, r) => s + (Number(r.monto) || 0), 0);
+// Ejemplos que se ven solo en el modo de prueba (#demo).
+const EJEMPLOS = [
+  {nombre:"Familia Muñoz", tipo:"producto", producto:"Pan de pascua", cantidad:"2"},
+  {nombre:"Hna. Carmen", tipo:"producto", producto:"Café", cantidad:"1 frasco"},
+  {nombre:"Familia Rojas", tipo:"producto", producto:"Aceite", cantidad:"2 botellas"},
+  {nombre:"Hno. Pedro", tipo:"mercaderia", monto:15000},
+  {nombre:"Familia Díaz", tipo:"mercaderia", monto:20000},
+  {nombre:"Hna. Rosa", tipo:"mercaderia", monto:10000},
+  {nombre:"Familia Torres", tipo:"dinero", monto:30000},
+  {nombre:"Hno. Luis", tipo:"dinero", monto:20000},
+  {nombre:"Familia Vega", tipo:"dinero", monto:25000}
+];
+const demoLoad = () => { try { const v = JSON.parse(store.get(DKEY)); return Array.isArray(v) ? v : EJEMPLOS.slice(); } catch(e){ return EJEMPLOS.slice(); } };
+const sumDemo = () => { anotados = new Set(rows.map(r => norm(r.nombre))).size; return rows.reduce((s, r) => s + (Number(r.monto) || 0), 0); };
 
 async function api(opts){
   const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 20000);
@@ -291,6 +302,7 @@ async function load(){
     if (data.error === "clave"){ gate(); return; }
     rows = Array.isArray(data.filas) ? data.filas : [];
     total = Number(data.total) || 0;
+    anotados = Number(data.anotados) || 0;
     render();
   } catch(e){
     $("list").textContent = "";
@@ -331,6 +343,7 @@ $("f").addEventListener("submit", async e => {
       if (!data.ok) throw new Error(data.error || "error");
       rows = Array.isArray(data.filas) ? data.filas : rows;
       total = Number(data.total) || total;
+      anotados = Number(data.anotados) || anotados;
     }
     render();
     say("¡Gracias, " + r.nombre + "! Quedaste anotado. Dios te bendiga.", true);
