@@ -31,7 +31,7 @@ Solo funciona con el enlace completo, que lleva una clave: `https://porsugracia.
 
 Las inscripciones aparecen en la hoja "Inscripciones" de la planilla, con fecha, nombre, tipo, producto, cantidad, monto y comentario. Ahí puedes corregir o borrar filas. Si cambias el código del script, usa **Implementar > Administrar implementaciones > Editar > Nueva versión** para que la URL siga siendo la misma.
 
-En el mismo bloque CONFIGURACIÓN puedes cambiar la fecha de entrega, la lista de ideas de productos y agregar los datos para transferir el aguinaldo (`DATOS_TRANSFERENCIA`).
+En el mismo bloque CONFIGURACIÓN puedes cambiar la fecha de entrega, la lista de ideas de productos y los datos de la cuenta para transferir (`CUENTA`), que aparecen al marcar "Aporte para mercadería" o "Aguinaldo en plata".
 
 ### Inscripciones de ejemplo
 
