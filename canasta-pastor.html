@@ -73,7 +73,15 @@ button:focus-visible,.opt:focus-within{outline:2px solid var(--light);outline-of
 .go{margin-top:24px;width:100%;min-height:52px;border:0;border-radius:999px;background:linear-gradient(100deg,var(--lime),var(--gold));color:#10141f;font:600 17px var(--body);cursor:pointer}
 .go:disabled{opacity:.6;cursor:wait}
 .msg{margin-top:12px;font-weight:600;min-height:1.5em}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
-.pay{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--light-soft);font-size:15px;white-space:pre-line}
+.pay{margin-top:18px;padding:16px;border-radius:14px;background:var(--light-soft);border:1px solid var(--line)}
+.pay h3{font:600 16px var(--body);margin:0 0 4px}
+.pay p{font-size:14px;color:var(--mute);margin-bottom:10px}
+.pay dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;margin:0;font-size:16px}
+.pay dt{grid-column:1/-1;color:var(--mute);font-size:13px;margin-top:8px}.pay dt:first-child{margin-top:0}
+.pay dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.copy{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 11px;cursor:pointer;min-height:32px}
+.copy:hover{border-color:var(--light)}
+.copy-all{margin-top:12px;width:100%;min-height:44px;font-size:15px;font-weight:600}
 .totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 16px}
 .t{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .t b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(18px,2.6vw,24px);white-space:nowrap}
@@ -166,7 +174,13 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
         <div id="box-plata" class="hide">
           <label for="monto-plata">¿Cuánto para el aguinaldo en plata? <span class="hint">En pesos</span></label>
           <div class="money"><input id="monto-plata" class="monto" inputmode="numeric" maxlength="12" placeholder="10.000"></div>
-          <div class="pay hide" id="pay"></div>
+        </div>
+
+        <div class="pay hide" id="pay">
+          <h3>Datos para transferir</h3>
+          <p>Para tu aporte en dinero. En el comentario de la transferencia escribe tu nombre y "Canasta Pastor".</p>
+          <dl id="cuenta"></dl>
+          <button type="button" class="copy copy-all" id="copy-all">Copiar todos los datos</button>
         </div>
 
         <label for="nota">Comentario <span class="hint">Opcional</span></label>
@@ -200,8 +214,16 @@ const CONFIG = {
   // URL de la aplicación web de Google Apps Script (termina en /exec). Ver canasta-pastor/LEEME.md.
   API_URL: "https://script.google.com/macros/s/AKfycbwD1hpWygujYFrrgqKN6ChfTC6WNXYHFS0ad-Kgk5QHsl9QErFcQmb99NVAbLP_U8u-eg/exec",
   ENTREGA: "Entrega: domingo 20 de diciembre",
-  // Datos para transferir el aguinaldo. Déjalo vacío ("") para no mostrarlos.
-  DATOS_TRANSFERENCIA: "",
+  // Cuenta para transferir. Se muestra al marcar "Aporte para mercadería" o "Aguinaldo en plata".
+  // Para no mostrarla, deja la lista vacía: CUENTA: []
+  CUENTA: [
+    ["Titular", "Iglesia Por su Gracia"],
+    ["RUT", "65.090.425-7"],
+    ["Banco", "Banco Santander - Banefe"],
+    ["Tipo", "Cuenta Corriente"],
+    ["N° de cuenta", "87958019"],
+    ["Correo", "vilvasq@gmail.com"]
+  ],
   IDEAS: ["Pan de pascua","Café","Té","Azúcar","Aceite","Arroz","Fideos","Harina","Leche","Duraznos en conserva","Chocolates","Galletas","Mermelada","Atún","Legumbres","Frutos secos","Bebidas","Coca-Cola Zero","Jugos"]
 };
 // =================================================
@@ -222,7 +244,21 @@ let total = 0; // el servidor solo entrega el total en dinero, no el monto de ca
 let anotados = 0; // y cuántos se anotaron, sin nombres
 
 $("when").textContent = CONFIG.ENTREGA;
-if (CONFIG.DATOS_TRANSFERENCIA) $("pay").textContent = CONFIG.DATOS_TRANSFERENCIA;
+async function copiar(texto, boton){
+  const antes = boton.textContent;
+  try { await navigator.clipboard.writeText(texto); boton.textContent = "Copiado"; }
+  catch(e){ boton.textContent = "No se pudo copiar"; }
+  setTimeout(() => { boton.textContent = antes; }, 1800);
+}
+for (const [k, v] of CONFIG.CUENTA){
+  const dt = document.createElement("dt"); dt.textContent = k;
+  const dd = document.createElement("dd"); dd.textContent = v;
+  const b = document.createElement("button"); b.type = "button"; b.className = "copy"; b.textContent = "Copiar";
+  b.setAttribute("aria-label", "Copiar " + k);
+  b.addEventListener("click", () => copiar(v, b));
+  $("cuenta").append(dt, dd, b);
+}
+$("copy-all").addEventListener("click", e => copiar(CONFIG.CUENTA.map(([k, v]) => k + ": " + v).join("\n"), e.currentTarget));
 
 function gate(title, text){
   $("app").classList.add("hide"); $("gate").classList.remove("hide");
@@ -237,7 +273,7 @@ function syncTipo(){
   $("box-prod").classList.toggle("hide", !t.includes("producto"));
   $("box-merc").classList.toggle("hide", !t.includes("mercaderia"));
   $("box-plata").classList.toggle("hide", !t.includes("dinero"));
-  $("pay").classList.toggle("hide", !CONFIG.DATOS_TRANSFERENCIA);
+  $("pay").classList.toggle("hide", !CONFIG.CUENTA.length || !(t.includes("mercaderia") || t.includes("dinero")));
 }
 document.querySelectorAll('input[name=tipo]').forEach(r => r.addEventListener("change", syncTipo));
 
