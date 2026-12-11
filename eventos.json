@@ -1,13 +1,6 @@
 {
  "eventos": [
   {
-   "titulo": "Agradecimiento, oración y estudio biblico",
-   "inicio": "2026-12-10T19:30:00-03:00",
-   "termino": "2026-12-10T22:00:00-03:00",
-   "todo_el_dia": false,
-   "lugar": "Huáscar 1065, Maipú, Región Metropolitana, Chile"
-  },
-  {
    "titulo": "Reunión de miembros",
    "inicio": "2026-12-12T17:00:00-03:00",
    "termino": "2026-12-12T19:00:00-03:00",
@@ -83,6 +76,13 @@
    "termino": "2027-01-03T13:00:00-03:00",
    "todo_el_dia": false,
    "lugar": "Huáscar 1065, Maipú, Región Metropolitana, Chile"
+  },
+  {
+   "titulo": "Cena del Señor",
+   "inicio": "2027-01-03T13:30:00-03:00",
+   "termino": "2027-01-03T13:45:00-03:00",
+   "todo_el_dia": false,
+   "lugar": ""
   }
  ]
 }
