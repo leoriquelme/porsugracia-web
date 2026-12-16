@@ -41,13 +41,23 @@ header.nav{border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:var(--display);font-size:15px;font-weight:500}
 .brand img{width:34px;height:34px}
 .nav small{color:var(--mute);font-size:14px}
-.hero{border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 80% 20%,var(--light-soft),transparent 60%)}
+.hero{overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 80% 20%,var(--light-soft),transparent 60%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(32px,6vw,72px)}
 .hero h1{font-size:clamp(32px,5vw,52px);font-weight:400}
 .hero h1 strong{font-weight:700;display:block;background:linear-gradient(100deg,var(--lime),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero p{margin-top:18px;color:var(--mute);max-width:52ch}
 .when{display:inline-block;margin-top:22px;padding:9px 16px;border:1px solid var(--light);border-radius:999px;color:var(--light);font-weight:600;font-size:15px}
-.basket{width:100%;max-width:320px;justify-self:center}
+.basket-box{position:relative;width:100%;max-width:320px;justify-self:center}
+.basket{display:block;width:100%}
+.basket.bump{animation:bump .45s ease-out}
+@keyframes bump{30%{transform:scale(1.04,.96)}60%{transform:scale(.98,1.02)}}
+/* Los productos caen por esta ventana; su borde inferior es el borde de la canasta, así parecen entrar en ella */
+.chute{position:absolute;left:-10%;right:-10%;top:-170px;bottom:56.7%;overflow:hidden;pointer-events:none}
+.drop{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,-100%);will-change:transform}
+.drop .ico{font-size:34px;line-height:1;filter:drop-shadow(0 4px 6px #0006)}
+.drop .lbl{font-size:12px;font-weight:600;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;padding:2px 9px;border-radius:999px;background:var(--panel);border:1px solid var(--light);color:var(--fg)}
+.caption{min-height:1.5em;margin-top:6px;text-align:center;font-size:14px;color:var(--light);font-weight:600;opacity:0;transition:opacity .4s}
+.caption.on{opacity:1}
 .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;padding-block:32px 56px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px)}
 .card h2{font-size:22px;margin-bottom:6px}
@@ -95,7 +105,7 @@ ul.list li{display:flex;flex-wrap:wrap;gap:4px 12px;padding:11px 0;border-top:1p
 .gate h2{font-size:24px;margin-bottom:12px}.gate p{color:var(--mute)}
 .note{color:var(--mute);font-size:13px;padding-bottom:12px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:24px 36px;text-align:center}
-@media (max-width:780px){.hero .wrap,.grid{grid-template-columns:minmax(0,1fr)}.basket{max-width:220px;order:-1}.opts{grid-template-columns:minmax(0,1fr)}.nav small{display:none}}
+@media (max-width:780px){.hero .wrap,.grid{grid-template-columns:minmax(0,1fr)}.basket-box{max-width:220px;order:-1}.opts{grid-template-columns:minmax(0,1fr)}.nav small{display:none}}
 @media (prefers-reduced-motion:no-preference){#fill{transition:transform .9s cubic-bezier(.2,.8,.2,1)}}
 </style>
 </head>
@@ -114,7 +124,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
       <p>Queremos bendecir a nuestro Pastor y su familia en esta Navidad. Anota tu nombre o el de tu familia y cuéntanos qué llevarás, o con cuánto deseas aportar en mercadería o en el aguinaldo.</p>
       <span class="when" id="when">Entrega: domingo 20 de diciembre</span>
     </div>
-    <svg class="basket" viewBox="0 0 300 240" role="img" aria-label="Canasta que se va llenando con los aportes">
+    <div class="basket-box" id="basket-box">
+    <div class="chute" id="chute" aria-hidden="true"></div>
+    <svg class="basket" id="basket" viewBox="0 0 300 240" role="img" aria-label="Canasta que se va llenando con los aportes">
       <defs><clipPath id="inside"><path d="M40 112 H260 L236 214 Q232 226 218 226 H82 Q68 226 64 214 Z"/></clipPath></defs>
       <path d="M78 112 Q150 10 222 112" fill="none" stroke="#bfa94f" stroke-width="12" stroke-linecap="round"/>
       <path d="M80 110 Q150 22 220 110" fill="none" stroke="#e6e08a" stroke-width="3" stroke-linecap="round" opacity=".5"/>
@@ -133,6 +145,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
       <rect x="32" y="104" width="236" height="16" rx="8" fill="#bfa94f"/>
       <rect x="32" y="104" width="236" height="5" rx="2.5" fill="#f0ec9c" opacity=".55"/>
     </svg>
+    <p class="caption" id="caption" aria-live="polite"></p>
+    </div>
   </div>
 </section>
 
@@ -290,6 +304,67 @@ function renderChips(){
   }
 }
 
+// ===== Animación: los productos caen dentro de la canasta (solo productos, nunca nombres ni montos) =====
+const MOTION = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ICONOS = [
+  [/pan|pascua|queque/, "🍞"], [/cafe/, "☕"], [/\bte\b|infusion/, "🍵"], [/azucar|dulce|caramelo/, "🍬"],
+  [/aceite/, "🫒"], [/arroz/, "🍚"], [/fideo|tallarin|pasta/, "🍝"], [/harina/, "🌾"], [/leche/, "🥛"],
+  [/durazno/, "🍑"], [/chocolate|bombon/, "🍫"], [/galleta/, "🍪"], [/mermelada|manjar/, "🍯"], [/atun|jurel|sardina/, "🐟"],
+  [/legumbre|poroto|lenteja|garbanzo/, "🫘"], [/fruto|nuez|almendra|mani/, "🥜"], [/jugo/, "🧃"], [/bebida|coca|sprite|fanta/, "🥤"],
+  [/queso/, "🧀"], [/jamon|carne|pollo|pavo|cerdo/, "🍗"], [/fruta|manzana|pera|uva/, "🍎"], [/vino|champan|cola de mono/, "🍾"],
+  [/huevo/, "🥚"], [/tomate|salsa/, "🍅"], [/papa/, "🥔"], [/cereal|avena/, "🥣"]
+];
+function icono(r){
+  if (r.tipo === "mercaderia") return "🛒";
+  if (r.tipo === "dinero") return "🎁";
+  const n = norm(r.producto);
+  for (const [re, ico] of ICONOS) if (re.test(n)) return ico;
+  return "🎁";
+}
+const etiqueta = r => r.tipo === "producto" ? r.producto : r.tipo === "mercaderia" ? "Mercadería" : "Aguinaldo";
+const cola = []; let cayendo = false; let capTimer;
+function caer(lista, aviso){
+  if (!MOTION || !lista.length) return;
+  cola.push(...lista.map(r => ({r})));
+  if (aviso) cola[cola.length - 1].aviso = aviso;
+  if (!cayendo) siguiente();
+}
+function siguiente(){
+  const item = cola.shift();
+  if (!item){ cayendo = false; return; }
+  cayendo = true;
+  const chute = $("chute");
+  const el = document.createElement("div"); el.className = "drop";
+  const i = document.createElement("span"); i.className = "ico"; i.textContent = icono(item.r);
+  const l = document.createElement("span"); l.className = "lbl"; l.textContent = etiqueta(item.r);
+  el.append(i, l);
+  const x0 = 30 + Math.random() * 40, x1 = 40 + Math.random() * 20;
+  el.style.left = x0 + "%";
+  chute.appendChild(el);
+  const alto = chute.clientHeight, ancho = chute.clientWidth, dx = (x1 - x0) / 100 * ancho, giro = Math.random() * 30 - 15;
+  const a = el.animate([
+    {transform:"translate(-50%,-100%) rotate(0deg)", opacity:0},
+    {opacity:1, offset:.15},
+    {transform:`translate(calc(-50% + ${dx * .8}px), ${alto * .55}px) rotate(${giro}deg)`, offset:.6},
+    {transform:`translate(calc(-50% + ${dx}px), ${alto + 70}px) rotate(${giro * 1.5}deg)`, opacity:1}
+  ], {duration:1300, easing:"cubic-bezier(.45,0,.75,.6)"});
+  setTimeout(() => {
+    const b = $("basket"); b.classList.remove("bump"); void b.getBoundingClientRect(); b.classList.add("bump");
+    if (item.aviso || cola.length === 0){
+      const c = $("caption"); c.textContent = item.aviso || ("Entró a la canasta: " + etiqueta(item.r));
+      c.classList.add("on"); clearTimeout(capTimer); capTimer = setTimeout(() => c.classList.remove("on"), 3500);
+    }
+  }, 1150);
+  a.onfinish = () => el.remove();
+  setTimeout(siguiente, cola.length > 4 ? 280 : 450);
+}
+function verCanasta(){
+  const r = $("basket-box").getBoundingClientRect();
+  const visible = r.bottom > 80 && r.top < innerHeight - r.height / 2;
+  if (!visible){ $("basket-box").scrollIntoView({behavior: MOTION ? "smooth" : "auto", block: "center"}); return 650; }
+  return 0;
+}
+
 function render(){
   const list = $("list"); list.textContent = "";
   $("n-fam").textContent = anotados;
@@ -338,7 +413,7 @@ async function api(opts){
 }
 
 async function load(){
-  if (DEMO){ $("demo").classList.remove("hide"); rows = demoLoad(); total = sumDemo(); render(); return; }
+  if (DEMO){ $("demo").classList.remove("hide"); rows = demoLoad(); total = sumDemo(); render(); caer(rows.slice(-6)); return; }
   if (!CONFIG.API_URL){ gate("Muy pronto", "La inscripción para la canasta del Pastor se abrirá en los próximos días."); return; }
   if (!CLAVE){ gate(); return; }
   try {
@@ -348,12 +423,27 @@ async function load(){
     total = Number(data.total) || 0;
     anotados = Number(data.anotados) || 0;
     render();
+    caer(rows.slice(-6));
+    setInterval(refrescar, 60000);
   } catch(e){
     $("list").textContent = "";
     const li = document.createElement("li"); li.className = "empty";
     li.textContent = "No se pudo cargar la lista. Revisa tu conexión y vuelve a abrir la página.";
     $("list").appendChild(li);
   }
+}
+
+// Cada minuto revisa si otros hermanos anotaron algo, y lo nuevo cae a la canasta.
+async function refrescar(){
+  if (document.hidden || $("go").disabled) return;
+  try {
+    const data = await api();
+    if (!Array.isArray(data.filas)) return;
+    const antes = rows.length;
+    rows = data.filas; total = Number(data.total) || 0; anotados = Number(data.anotados) || 0;
+    render();
+    if (rows.length > antes) caer(rows.slice(antes));
+  } catch(e){}
 }
 
 function say(t, ok){ const m = $("msg"); m.textContent = t; m.className = "msg " + (ok ? "ok" : "err"); }
@@ -384,7 +474,7 @@ $("f").addEventListener("submit", async e => {
   }));
   const campos = {producto: ["producto", "cantidad"], mercaderia: ["monto-merc"], dinero: ["monto-plata"]};
   $("go").disabled = true; say("Guardando…", true);
-  let guardados = 0;
+  let guardados = 0; const antes = DEMO ? demoLoad().length : rows.length;
   try {
     for (const r of items){
       if (DEMO){
@@ -404,6 +494,8 @@ $("f").addEventListener("submit", async e => {
     }
     render();
     say("¡Gracias, " + nombre + "! Quedaste anotado. Dios te bendiga.", true);
+    const nuevos = rows.slice(antes);
+    if (MOTION && nuevos.length) setTimeout(() => caer(nuevos, "¡Gracias! Tu aporte entró a la canasta"), verCanasta());
     casilla("producto").checked = true;
   } catch(err){
     render();
