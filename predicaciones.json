@@ -2,6 +2,11 @@
  "canal": "UCxZuNTsIbVgTFPmpbS5nN9g",
  "videos": [
   {
+   "id": "renbH2h8mGY",
+   "titulo": "Especial Navidad 20/12/2026",
+   "fecha": "2026-12-20T12:36:32+00:00"
+  },
+  {
    "id": "BYIFBO8olbg",
    "titulo": "Traducción bíblica móvil - Fernando y Karina",
    "fecha": "2026-12-14T04:13:33+00:00"
@@ -35,11 +40,6 @@
    "id": "YxQPbC4EJ_Q",
    "titulo": "Culto de Adoración 01/11/2026",
    "fecha": "2026-11-02T05:23:20+00:00"
-  },
-  {
-   "id": "es7RNz6AWdY",
-   "titulo": "Culto de Adoración 25/10/2026",
-   "fecha": "2026-10-26T04:47:13+00:00"
   }
  ]
 }
