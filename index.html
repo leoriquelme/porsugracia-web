@@ -197,6 +197,18 @@ a.chip:hover{border-color:var(--light)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .photo .wrap{width:100%;padding-block:56px}
 
+/* especial de navidad: carrusel */
+.nband{background:radial-gradient(60% 90% at 10% 0%, var(--light-soft), transparent 65%),var(--bg)}
+.ncar{position:relative}
+.ntrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ntrack::-webkit-scrollbar{display:none}
+.nslide{flex:none;width:clamp(220px,26vw,300px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid var(--line);scroll-snap-align:start;background:var(--panel)}
+.nslide img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.nslide:hover img{transform:scale(1.04)}
+.narrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--fg);font-size:24px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(8px)}
+.narrow:hover{border-color:var(--light)}
+.narrow.prev{left:-12px}.narrow.next{right:-12px}
+@media (max-width:760px){.narrow{display:none}}
 /* predicaciones */
 .sermons{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
 .sermons .side{display:grid;gap:20px}
@@ -375,6 +387,34 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
       </div>
       <ol class="agenda" id="agenda" aria-label="Próximas actividades"><li class="empty">Cargando actividades…</li></ol>
       <div class="calbtns"><a class="btn" href="https://calendar.google.com/calendar/embed?src=4d019e38d0ce7faa764ace63677f1dc757df7c468cc97c7264cc3d19c4763fdc%40group.calendar.google.com&amp;ctz=America%2FSantiago&amp;hl=es" target="_blank" rel="noopener">Ver calendario completo</a><a class="btn primary" href="https://calendar.google.com/calendar/u/0?cid=NGQwMTllMzhkMGNlN2ZhYTc2NGFjZTYzNjc3ZjFkYzc1N2RmN2M0NjhjYzk3YzcyNjRjYzNkMTljNDc2M2ZkY0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener">Añadir a mi Google Calendar</a></div>
+    </div>
+  </section>
+
+  <section id="navidad" class="nband">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">Especial de Navidad · 20 dic 2026</div><h2>Celebramos el nacimiento de Jesús</h2></div>
+        <p>Alabanza, la Palabra, regalos para los niños y un tiempo de compartir como familia. Mira las fotos, las presentaciones y el culto completo.</p>
+      </div>
+      <div class="ncar">
+        <div class="ntrack" id="ntrack">
+          <a class="nslide" href="navidad-2026.html#fotos"><img src="img/navidad-2026/alabanza-01-s.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></a>
+          <a class="nslide" href="navidad-2026.html#fotos"><img src="img/navidad-2026/regalos-03-s.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></a>
+          <a class="nslide" href="navidad-2026.html#fotos"><img src="img/navidad-2026/alabanza-04-s.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></a>
+          <a class="nslide" href="navidad-2026.html#fotos"><img src="img/navidad-2026/regalos-01-s.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></a>
+          <a class="nslide" href="navidad-2026.html#fotos"><img src="img/navidad-2026/alabanza-10-s.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></a>
+          <a class="nslide" href="navidad-2026.html#fotos"><img src="img/navidad-2026/palabra-01-s.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></a>
+          <a class="nslide" href="navidad-2026.html#fotos"><img src="img/navidad-2026/regalos-08-s.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></a>
+          <a class="nslide" href="navidad-2026.html#fotos"><img src="img/navidad-2026/alabanza-06-s.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></a>
+          <a class="nslide" href="navidad-2026.html#fotos"><img src="img/navidad-2026/regalos-12-s.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></a>
+          <a class="nslide" href="navidad-2026.html#fotos"><img src="img/navidad-2026/alabanza-12-s.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></a>
+          <a class="nslide" href="navidad-2026.html#fotos"><img src="img/navidad-2026/regalos-15-s.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></a>
+          <a class="nslide" href="navidad-2026.html#fotos"><img src="img/navidad-2026/alabanza-02-s.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></a>
+        </div>
+        <button class="narrow prev" id="nPrev" aria-label="Fotos anteriores">‹</button>
+        <button class="narrow next" id="nNext" aria-label="Fotos siguientes">›</button>
+      </div>
+      <div class="cta"><a class="btn primary" href="navidad-2026.html">Ver fotos y videos</a></div>
     </div>
   </section>
 
@@ -687,5 +727,9 @@ footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-fam
 })();
 </script>
 
+<script>
+(function(){var t=document.getElementById('ntrack');if(!t)return;function go(d){var w=t.querySelector('.nslide').offsetWidth+14;t.scrollBy({left:d*w*2,behavior:'smooth'});}
+document.getElementById('nPrev').onclick=function(){go(-1)};document.getElementById('nNext').onclick=function(){go(1)};})();
+</script>
 </body>
 </html>
