@@ -2,6 +2,11 @@
  "canal": "UCxZuNTsIbVgTFPmpbS5nN9g",
  "videos": [
   {
+   "id": "OKnYtCAdUWY",
+   "titulo": "Especial de Navidad 2026 Narrado por iglesia Por Su Gracia",
+   "fecha": "2026-12-24T14:16:18+00:00"
+  },
+  {
    "id": "renbH2h8mGY",
    "titulo": "Especial Navidad 20/12/2026",
    "fecha": "2026-12-21T04:21:34+00:00"
@@ -35,11 +40,6 @@
    "id": "NGzU3UWdwV0",
    "titulo": "Culto de Adoración 08/11/2026",
    "fecha": "2026-11-09T04:44:48+00:00"
-  },
-  {
-   "id": "YxQPbC4EJ_Q",
-   "titulo": "Culto de Adoración 01/11/2026",
-   "fecha": "2026-11-02T05:23:20+00:00"
   }
  ]
 }
