@@ -1,0 +1,87 @@
+/* Estilos compartidos de Iglesia Bíblica Por su Gracia (porsugracia.cl) */
+:root{
+  --ink:#0b0f1a; --ink-2:#121828; --line:#263048;
+  --paper:#eef0f5; --mute:#97a0b5; --light:#cfc35a; --light-soft:#cfc35a22; --lime:#d8da68; --gold:#bfa94f;
+  --display:"Unbounded", "Avenir Next", system-ui, sans-serif;
+  --body:"Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --bg:var(--ink); --fg:var(--paper); --panel:var(--ink-2);
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f5f4f0; --fg:#10141f; --panel:#ffffff; --line:#d9dce4; --mute:#5c6477; --light:#8a7d1f; --light-soft:#8a7d1f18; --lime:#b9bd3c; --gold:#a8913a; color-scheme:light;
+  }
+  :root:not([data-theme="dark"]) footer .logo{filter:brightness(.48) saturate(1.25) contrast(1.1)}
+}
+:root[data-theme="light"]{
+  --bg:#f5f4f0; --fg:#10141f; --panel:#ffffff; --line:#d9dce4; --mute:#5c6477; --light:#8a7d1f; --light-soft:#8a7d1f18; --lime:#b9bd3c; --gold:#a8913a; color-scheme:light;
+}
+:root[data-theme="light"] footer .logo{filter:brightness(.48) saturate(1.25) contrast(1.1)}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--light);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--fg);color:var(--bg);padding:10px 16px;font-family:var(--mono);font-size:13px;border-radius:0 0 8px 0;text-decoration:none}
+.skip:focus{left:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(24px, env(safe-area-inset-left, 0px));padding-right:max(24px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--light)}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.2vw,48px);line-height:1.1}
+p{margin:0}
+
+/* nav */
+header.nav{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb, var(--bg) 72%, transparent);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--bg)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:15px;font-weight:500;white-space:nowrap}
+.mark{width:34px;height:34px;display:block;flex:none}
+.links{display:flex;gap:20px;font-size:14px;align-items:center}
+.links a{text-decoration:none;color:var(--mute);transition:color .2s;white-space:nowrap}
+.links a:hover{color:var(--fg)}
+.links a[aria-current="page"]{color:var(--fg)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--fg);font-family:var(--mono);font-size:12px;padding:8px 12px;border-radius:999px;cursor:pointer}
+@media (max-width:1120px){
+  .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(24px, env(safe-area-inset-left, 0px));padding-right:max(24px, env(safe-area-inset-right, 0px))}
+  .links.open{display:flex}
+  .links a{padding-block:14px;border-top:1px solid var(--line);font-size:16px}
+  .menu-btn{display:block}
+}
+
+/* botones y utilidades comunes */
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:15px;padding:14px 22px;border-radius:999px;border:1px solid var(--line);transition:border-color .2s, background .2s}
+.btn:hover{border-color:var(--light)}
+.btn.primary{background:linear-gradient(100deg,var(--lime),var(--gold));color:#10141f;border-color:var(--light)}
+.btn.primary:hover{background:transparent;color:var(--fg)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--fg);text-decoration:none}
+a.chip:hover{border-color:var(--light)}
+
+section{padding-block:clamp(72px,11vw,140px);border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:end;margin-bottom:56px}
+.head p{color:var(--mute);max-width:52ch}
+@media (max-width:760px){.head{grid-template-columns:1fr}}
+
+/* footer y WhatsApp */
+footer{padding-block:56px 100px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer .logo{width:150px;height:auto;max-width:100%;display:block}
+footer .brandcol{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+footer .big{font-family:var(--display);font-size:clamp(28px,4vw,44px);font-weight:300;line-height:1.1;max-width:20ch}
+footer .social{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+footer small{display:block;width:100%;margin-top:40px;color:var(--mute);font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+
+.wa{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;background:#25d366;color:#0b1a10;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 8px 24px #0006;transition:transform .2s}
+.wa:hover{transform:translateY(-2px)}
+.wa svg{width:24px;height:24px;flex:none}
+@media (max-width:480px){.wa span{display:none}.wa{padding:14px}}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}

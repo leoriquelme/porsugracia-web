@@ -18,8 +18,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python .github/scripts/predicaciones.py
+      - name: Últimas predicaciones de YouTube
+        id: pred
+        run: python .github/scripts/predicaciones.py
+        continue-on-error: true
       - name: Próximas actividades del calendario
+        id: ev
         run: |
           pip install --quiet icalendar recurring_ical_events
           python .github/scripts/eventos.py
@@ -36,3 +40,8 @@ jobs:
           git add predicaciones.json eventos.json
           git commit -m "Actualizar predicaciones y actividades"
           git push
+      - name: Verificar si alguna fuente falló
+        if: steps.pred.outcome == 'failure' || steps.ev.outcome == 'failure'
+        run: |
+          echo "predicaciones=${{ steps.pred.outcome }} eventos=${{ steps.ev.outcome }}"
+          exit 1
